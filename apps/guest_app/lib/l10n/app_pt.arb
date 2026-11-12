@@ -17,16 +17,31 @@
   "savedOffline": "Salvo sem sinal",
   "goodMorning": "Bom dia, {name}",
   "@goodMorning": {
-    "placeholders": {"name": {"type": "String"}}
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "nextUpIn": "A seguir · em {time}",
   "@nextUpIn": {
-    "placeholders": {"time": {"type": "String"}}
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   },
   "bringList": "Estou levando",
   "itemsReady": "{done} de {total} prontos",
   "@itemsReady": {
-    "placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   },
   "laterToday": "Mais tarde",
   "details": "Detalhes",
@@ -37,5 +52,64 @@
   "ratingNeutral": "Regular",
   "ratingGood": "Bom",
   "ratingExcellent": "Excelente",
-  "comingSoon": "Em breve"
+  "comingSoon": "Em breve",
+  "activityDetails": "Detalhes da atividade",
+  "yourGuide": "Seu guia",
+  "stagesTitle": "Etapas do percurso",
+  "stepOf": "Passo {n} de {total}",
+  "@stepOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "meetingPoint": "Ponto de encontro",
+  "durationLabel": "Duração",
+  "distanceLabel": "Distância",
+  "minutesValue": "{n} min",
+  "@minutesValue": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kmValue": "{n} km",
+  "@kmValue": {
+    "placeholders": {
+      "n": {
+        "type": "double"
+      }
+    }
+  },
+  "scanCheckpoint": "Escanear checkpoint",
+  "scanCheckpointHint": "Aponte para o código da trilha ou do lodge.",
+  "checkpointScanned": "Checkpoint registrado",
+  "syncedLabel": "Sincronizado",
+  "queuedOffline": "Na fila — será enviado quando houver sinal",
+  "rateExperience": "Como foi sua experiência?",
+  "commentHint": "Conte-nos mais (opcional)",
+  "send": "Enviar",
+  "feedbackSent": "Obrigado! Sua opinião nos ajuda a melhorar.",
+  "fullItinerary": "Itinerário completo",
+  "noActivities": "Sem atividades por enquanto.",
+  "statusDone": "Realizada",
+  "statusInProgress": "Em andamento",
+  "statusCancelled": "Cancelada",
+  "impactTitle": "Seu impacto",
+  "foundationDesc": "Sua estadia protege a mata nativa. Se quiser, você pode contribuir com a fundação.",
+  "donate": "Doar",
+  "donateAmount": "Escolha um valor",
+  "otherAmount": "Outro valor",
+  "roomCharge": "Cobrança no seu quarto",
+  "donationThanks": "Obrigado! A cobrança será aplicada ao seu quarto no check-out.",
+  "contactTeam": "Falar com a equipe",
+  "chatWithGuide": "Falar com seu guia",
+  "chatWithLodge": "Falar com o lodge",
+  "typeMessage": "Escreva uma mensagem…",
+  "lodgeInfo": "Sua base durante a estadia"
 }

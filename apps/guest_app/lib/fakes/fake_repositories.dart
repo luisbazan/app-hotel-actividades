@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:core/core.dart';
 
 /// Implementaciones fake de los puertos — permiten desarrollar y demostrar
@@ -166,34 +168,116 @@ class FakeDonationRepository implements DonationRepository {
 }
 
 class FakeMessagingRepository implements MessagingRepository {
+  final _messages = <Message>[];
+  final _controller = StreamController<int>.broadcast();
+
   @override
-  Future<Result<Message>> send(Message message) async => Ok(message);
+  Future<Result<Message>> send(Message message) async {
+    _messages.add(message.copyWithDelivered());
+    _controller.add(_messages.length);
+    // Respuesta simulada del equipo para el demo.
+    Future<void>.delayed(const Duration(seconds: 2), () {
+      _messages.add(Message(
+        id: 'reply_${message.id}',
+        stayId: message.stayId,
+        thread: message.thread,
+        senderRole: SenderRole.staff,
+        senderId: 'staff-demo',
+        text: 'Recibido 👍',
+        createdAt: DateTime.now(),
+        deliveredAt: DateTime.now(),
+      ));
+      _controller.add(_messages.length);
+    });
+    return Ok(message);
+  }
 
   @override
   Stream<Result<List<Message>>> watchThread(
-          String stayId, MessageThread thread) =>
-      Stream.value(const Ok([]));
+      String stayId, MessageThread thread) async* {
+    List<Message> filter() => _messages
+        .where((m) => m.stayId == stayId && m.thread == thread)
+        .toList()
+      ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
+    yield Ok(filter());
+    await for (final _ in _controller.stream) {
+      yield Ok(filter());
+    }
+  }
+}
+
+extension on Message {
+  Message copyWithDelivered() => Message(
+        id: id,
+        stayId: stayId,
+        thread: thread,
+        senderRole: senderRole,
+        senderId: senderId,
+        text: text,
+        createdAt: createdAt,
+        queuedOffline: queuedOffline,
+        deliveredAt: DateTime.now(),
+      );
 }
 
 class FakeCheckpointRepository implements CheckpointRepository {
-  @override
-  Future<Result<Checkpoint>> resolve(String code) async => Ok(Checkpoint(
-        id: 'cp-2',
-        hotelId: 'vira-vira',
-        code: code,
-        kind: CheckpointKind.trailCheckpoint,
-        label: LocalizedText({
-          'es': 'Punto 2 · Cruce del río',
-          'en': 'Point 2 · River crossing',
-          'pt': 'Ponto 2 · Travessia do rio',
-        }),
-      ));
+  final _scans = <CheckpointScan>[];
+  final _controller = StreamController<int>.broadcast();
+
+  static final _known = {
+    'cp-1': LocalizedText({
+      'es': 'Punto 1 · Salida',
+      'en': 'Point 1 · Departure',
+      'pt': 'Ponto 1 · Saída',
+    }),
+    'cp-2': LocalizedText({
+      'es': 'Punto 2 · Cruce del río',
+      'en': 'Point 2 · River crossing',
+      'pt': 'Ponto 2 · Travessia do rio',
+    }),
+    'cp-3': LocalizedText({
+      'es': 'Punto 3 · Mirador',
+      'en': 'Point 3 · Viewpoint',
+      'pt': 'Ponto 3 · Mirante',
+    }),
+  };
 
   @override
-  Future<Result<CheckpointScan>> recordScan(CheckpointScan scan) async =>
-      Ok(scan);
+  Future<Result<Checkpoint>> resolve(String code) async {
+    final label = _known[code];
+    if (label == null) return const Err(NotFoundFailure('código'));
+    return Ok(Checkpoint(
+      id: code,
+      hotelId: 'vira-vira',
+      code: code,
+      kind: CheckpointKind.trailCheckpoint,
+      label: label,
+    ));
+  }
 
   @override
-  Stream<Result<List<CheckpointScan>>> watchScans(String stayId) =>
-      Stream.value(const Ok([]));
+  Future<Result<CheckpointScan>> recordScan(CheckpointScan scan) async {
+    final synced = CheckpointScan(
+      id: scan.id,
+      stayId: scan.stayId,
+      checkpointCode: scan.checkpointCode,
+      checkpoint: scan.checkpoint,
+      scannedAt: scan.scannedAt,
+      syncedAt: DateTime.now(),
+    );
+    _scans.add(synced);
+    _controller.add(_scans.length);
+    return Ok(synced);
+  }
+
+  @override
+  Stream<Result<List<CheckpointScan>>> watchScans(
+      String stayId) async* {
+    List<CheckpointScan> filter() =>
+        _scans.where((s) => s.stayId == stayId).toList();
+    yield Ok(filter());
+    await for (final _ in _controller.stream) {
+      yield Ok(filter());
+    }
+  }
 }

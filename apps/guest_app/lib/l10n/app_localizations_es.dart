@@ -102,4 +102,117 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get comingSoon => 'Próximamente';
+
+  @override
+  String get activityDetails => 'Detalles de la actividad';
+
+  @override
+  String get yourGuide => 'Tu guía';
+
+  @override
+  String get stagesTitle => 'Etapas del recorrido';
+
+  @override
+  String stepOf(int n, int total) {
+    return 'Paso $n de $total';
+  }
+
+  @override
+  String get meetingPoint => 'Punto de encuentro';
+
+  @override
+  String get durationLabel => 'Duración';
+
+  @override
+  String get distanceLabel => 'Distancia';
+
+  @override
+  String minutesValue(int n) {
+    return '$n min';
+  }
+
+  @override
+  String kmValue(double n) {
+    return '$n km';
+  }
+
+  @override
+  String get scanCheckpoint => 'Escanear checkpoint';
+
+  @override
+  String get scanCheckpointHint => 'Apunta al código del sendero o del lodge.';
+
+  @override
+  String get checkpointScanned => 'Checkpoint registrado';
+
+  @override
+  String get syncedLabel => 'Sincronizado';
+
+  @override
+  String get queuedOffline => 'En cola — se enviará al recuperar señal';
+
+  @override
+  String get rateExperience => '¿Cómo fue tu experiencia?';
+
+  @override
+  String get commentHint => 'Cuéntanos más (opcional)';
+
+  @override
+  String get send => 'Enviar';
+
+  @override
+  String get feedbackSent => '¡Gracias! Tu opinión nos ayuda a mejorar.';
+
+  @override
+  String get fullItinerary => 'Itinerario completo';
+
+  @override
+  String get noActivities => 'Sin actividades por ahora.';
+
+  @override
+  String get statusDone => 'Realizada';
+
+  @override
+  String get statusInProgress => 'En curso';
+
+  @override
+  String get statusCancelled => 'Cancelada';
+
+  @override
+  String get impactTitle => 'Tu impacto';
+
+  @override
+  String get foundationDesc =>
+      'Tu estadía protege el bosque nativo. Si quieres, puedes sumar un aporte a la fundación.';
+
+  @override
+  String get donate => 'Donar';
+
+  @override
+  String get donateAmount => 'Elige un monto';
+
+  @override
+  String get otherAmount => 'Otro monto';
+
+  @override
+  String get roomCharge => 'Cargo a tu habitación';
+
+  @override
+  String get donationThanks =>
+      '¡Gracias! El cargo se aplicará a tu habitación al hacer check-out.';
+
+  @override
+  String get contactTeam => 'Contactar al equipo';
+
+  @override
+  String get chatWithGuide => 'Hablar con tu guía';
+
+  @override
+  String get chatWithLodge => 'Hablar con el lodge';
+
+  @override
+  String get typeMessage => 'Escribe un mensaje…';
+
+  @override
+  String get lodgeInfo => 'Tu base durante la estadía';
 }

@@ -105,12 +105,14 @@ final class SubmitFeedback {
     required String stayId,
     required String scheduledActivityId,
     required FeedbackRating rating,
+    String? comment,
   }) =>
       _feedback.submit(Feedback(
         id: '${scheduledActivityId}_$stayId',
         stayId: stayId,
         scheduledActivityId: scheduledActivityId,
         rating: rating,
+        comment: comment == null || comment.isEmpty ? null : comment,
         createdAt: DateTime.now(),
       ));
 }

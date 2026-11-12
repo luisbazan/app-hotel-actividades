@@ -273,6 +273,216 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Próximamente'**
   String get comingSoon;
+
+  /// No description provided for @activityDetails.
+  ///
+  /// In es, this message translates to:
+  /// **'Detalles de la actividad'**
+  String get activityDetails;
+
+  /// No description provided for @yourGuide.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu guía'**
+  String get yourGuide;
+
+  /// No description provided for @stagesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Etapas del recorrido'**
+  String get stagesTitle;
+
+  /// No description provided for @stepOf.
+  ///
+  /// In es, this message translates to:
+  /// **'Paso {n} de {total}'**
+  String stepOf(int n, int total);
+
+  /// No description provided for @meetingPoint.
+  ///
+  /// In es, this message translates to:
+  /// **'Punto de encuentro'**
+  String get meetingPoint;
+
+  /// No description provided for @durationLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Duración'**
+  String get durationLabel;
+
+  /// No description provided for @distanceLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Distancia'**
+  String get distanceLabel;
+
+  /// No description provided for @minutesValue.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} min'**
+  String minutesValue(int n);
+
+  /// No description provided for @kmValue.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} km'**
+  String kmValue(double n);
+
+  /// No description provided for @scanCheckpoint.
+  ///
+  /// In es, this message translates to:
+  /// **'Escanear checkpoint'**
+  String get scanCheckpoint;
+
+  /// No description provided for @scanCheckpointHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Apunta al código del sendero o del lodge.'**
+  String get scanCheckpointHint;
+
+  /// No description provided for @checkpointScanned.
+  ///
+  /// In es, this message translates to:
+  /// **'Checkpoint registrado'**
+  String get checkpointScanned;
+
+  /// No description provided for @syncedLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Sincronizado'**
+  String get syncedLabel;
+
+  /// No description provided for @queuedOffline.
+  ///
+  /// In es, this message translates to:
+  /// **'En cola — se enviará al recuperar señal'**
+  String get queuedOffline;
+
+  /// No description provided for @rateExperience.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cómo fue tu experiencia?'**
+  String get rateExperience;
+
+  /// No description provided for @commentHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuéntanos más (opcional)'**
+  String get commentHint;
+
+  /// No description provided for @send.
+  ///
+  /// In es, this message translates to:
+  /// **'Enviar'**
+  String get send;
+
+  /// No description provided for @feedbackSent.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Gracias! Tu opinión nos ayuda a mejorar.'**
+  String get feedbackSent;
+
+  /// No description provided for @fullItinerary.
+  ///
+  /// In es, this message translates to:
+  /// **'Itinerario completo'**
+  String get fullItinerary;
+
+  /// No description provided for @noActivities.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin actividades por ahora.'**
+  String get noActivities;
+
+  /// No description provided for @statusDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Realizada'**
+  String get statusDone;
+
+  /// No description provided for @statusInProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'En curso'**
+  String get statusInProgress;
+
+  /// No description provided for @statusCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelada'**
+  String get statusCancelled;
+
+  /// No description provided for @impactTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu impacto'**
+  String get impactTitle;
+
+  /// No description provided for @foundationDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu estadía protege el bosque nativo. Si quieres, puedes sumar un aporte a la fundación.'**
+  String get foundationDesc;
+
+  /// No description provided for @donate.
+  ///
+  /// In es, this message translates to:
+  /// **'Donar'**
+  String get donate;
+
+  /// No description provided for @donateAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige un monto'**
+  String get donateAmount;
+
+  /// No description provided for @otherAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'Otro monto'**
+  String get otherAmount;
+
+  /// No description provided for @roomCharge.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargo a tu habitación'**
+  String get roomCharge;
+
+  /// No description provided for @donationThanks.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Gracias! El cargo se aplicará a tu habitación al hacer check-out.'**
+  String get donationThanks;
+
+  /// No description provided for @contactTeam.
+  ///
+  /// In es, this message translates to:
+  /// **'Contactar al equipo'**
+  String get contactTeam;
+
+  /// No description provided for @chatWithGuide.
+  ///
+  /// In es, this message translates to:
+  /// **'Hablar con tu guía'**
+  String get chatWithGuide;
+
+  /// No description provided for @chatWithLodge.
+  ///
+  /// In es, this message translates to:
+  /// **'Hablar con el lodge'**
+  String get chatWithLodge;
+
+  /// No description provided for @typeMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe un mensaje…'**
+  String get typeMessage;
+
+  /// No description provided for @lodgeInfo.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu base durante la estadía'**
+  String get lodgeInfo;
 }
 
 class _AppLocalizationsDelegate

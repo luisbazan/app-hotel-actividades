@@ -196,7 +196,8 @@ class _NextActivityCardState extends State<_NextActivityCard> {
             Align(
               alignment: Alignment.centerRight,
               child: FilledButton.tonal(
-                onPressed: () {},
+                onPressed: () =>
+                    context.push('/activity', extra: a),
                 child: Text(l10n.details),
               ),
             ),

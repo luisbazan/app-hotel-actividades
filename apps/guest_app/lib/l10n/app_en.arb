@@ -17,16 +17,31 @@
   "savedOffline": "Saved offline",
   "goodMorning": "Good morning, {name}",
   "@goodMorning": {
-    "placeholders": {"name": {"type": "String"}}
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "nextUpIn": "Up next · in {time}",
   "@nextUpIn": {
-    "placeholders": {"time": {"type": "String"}}
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   },
   "bringList": "I'm bringing",
   "itemsReady": "{done} of {total} ready",
   "@itemsReady": {
-    "placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   },
   "laterToday": "Later",
   "details": "Details",
@@ -37,5 +52,64 @@
   "ratingNeutral": "Neutral",
   "ratingGood": "Good",
   "ratingExcellent": "Excellent",
-  "comingSoon": "Coming soon"
+  "comingSoon": "Coming soon",
+  "activityDetails": "Activity details",
+  "yourGuide": "Your guide",
+  "stagesTitle": "Route stages",
+  "stepOf": "Step {n} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "meetingPoint": "Meeting point",
+  "durationLabel": "Duration",
+  "distanceLabel": "Distance",
+  "minutesValue": "{n} min",
+  "@minutesValue": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kmValue": "{n} km",
+  "@kmValue": {
+    "placeholders": {
+      "n": {
+        "type": "double"
+      }
+    }
+  },
+  "scanCheckpoint": "Scan checkpoint",
+  "scanCheckpointHint": "Point at the trail or lodge code.",
+  "checkpointScanned": "Checkpoint recorded",
+  "syncedLabel": "Synced",
+  "queuedOffline": "Queued — will send when signal returns",
+  "rateExperience": "How was your experience?",
+  "commentHint": "Tell us more (optional)",
+  "send": "Send",
+  "feedbackSent": "Thank you! Your feedback helps us improve.",
+  "fullItinerary": "Full itinerary",
+  "noActivities": "No activities for now.",
+  "statusDone": "Done",
+  "statusInProgress": "In progress",
+  "statusCancelled": "Cancelled",
+  "impactTitle": "Your impact",
+  "foundationDesc": "Your stay protects the native forest. If you wish, you can add a contribution to the foundation.",
+  "donate": "Donate",
+  "donateAmount": "Choose an amount",
+  "otherAmount": "Other amount",
+  "roomCharge": "Charge to your room",
+  "donationThanks": "Thank you! The charge will be applied to your room at check-out.",
+  "contactTeam": "Contact the team",
+  "chatWithGuide": "Chat with your guide",
+  "chatWithLodge": "Chat with the lodge",
+  "typeMessage": "Type a message…",
+  "lodgeInfo": "Your base during the stay"
 }

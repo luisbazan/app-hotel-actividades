@@ -5,9 +5,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 
+import 'features/activity/presentation/activity_detail_page.dart';
+import 'features/chat/presentation/chat_page.dart';
+import 'features/feedback/presentation/feedback_page.dart';
 import 'features/home/presentation/home_shell.dart';
+import 'features/impact/presentation/impact_page.dart';
+import 'features/lodge/presentation/lodge_page.dart';
 import 'features/registration/presentation/registration_cubit.dart';
 import 'features/registration/presentation/registration_page.dart';
+import 'features/scan/presentation/scan_page.dart';
+import 'features/stay/presentation/stay_page.dart';
 import 'injection.dart';
 import 'l10n/app_localizations.dart';
 
@@ -51,22 +58,34 @@ class GuestApp extends StatelessWidget {
             cubit: state.extra! as RegistrationCubit,
           ),
         ),
+        GoRoute(
+          path: '/activity',
+          builder: (_, state) => ActivityDetailPage(
+              scheduled: state.extra! as ScheduledActivity),
+        ),
+        GoRoute(
+          path: '/scan',
+          builder: (_, _) => const CheckpointScanPage(),
+        ),
+        GoRoute(
+          path: '/feedback/:id',
+          builder: (_, state) => FeedbackPage(
+              scheduledActivityId: state.pathParameters['id']!),
+        ),
+        GoRoute(
+          path: '/chat/:thread',
+          builder: (_, state) =>
+              ChatPage(thread: state.pathParameters['thread']!),
+        ),
         ShellRoute(
           builder: (_, _, child) => HomeShell(child: child),
           routes: [
             GoRoute(path: '/today', builder: (_, _) => const TodayPage()),
+            GoRoute(path: '/stay', builder: (_, _) => const StayPage()),
             GoRoute(
-                path: '/stay',
-                builder: (context, _) => PlaceholderTab(
-                    title: AppLocalizations.of(context)!.navStay)),
+                path: '/impact', builder: (_, _) => const ImpactPage()),
             GoRoute(
-                path: '/impact',
-                builder: (context, _) => PlaceholderTab(
-                    title: AppLocalizations.of(context)!.navImpact)),
-            GoRoute(
-                path: '/lodge',
-                builder: (context, _) => PlaceholderTab(
-                    title: AppLocalizations.of(context)!.navLodge)),
+                path: '/lodge', builder: (_, _) => const LodgePage()),
           ],
         ),
       ],
