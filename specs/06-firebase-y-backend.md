@@ -1,16 +1,21 @@
 # 06 — Firebase y estrategia de desacople
 
-## Servicios Firebase requeridos (proyecto por crear)
+## Servicios Firebase — MVP en plan Spark (SIN Cloud Functions)
 
-| Servicio | Uso |
+> Decisión del stakeholder: **no habilitar Functions** en el MVP
+> (requiere plan Blaze). El flujo se resuelve con Firestore + Auth
+> anónima + Security Rules como validador. El código de `functions/`
+> queda listo para fase 2.
+
+| Servicio | Uso MVP |
 |---|---|
-| **Cloud Firestore** | Estadías, actividades programadas, etapas, checkpoints, mensajes, feedback, donaciones, audit log. Offline persistence nativo para RNF-6. |
-| **Firebase Auth** | Staff: email/password. Huésped: custom token emitido por Function al descargar su acceso (sin contraseña). |
-| **Cloud Functions** | `generateLinkToken` (staff), `redeemLinkToken` (huésped: valida + emite custom token), `revokeLinkToken`, `recordDonation`, `notifyItineraryChange` (trigger → FCM). |
-| **Cloud Messaging (FCM)** | **MVP**: push de cambios de itinerario y mensajes del lodge (RF-H16). `guestDevices.fcmToken`. |
-| **Cloud Storage** | Fotos de guías, imágenes de actividades, assets de la fundación. |
+| **Cloud Firestore** | Todo el dominio + `linkTokens` + `linkedGuests` en la estadía. Offline persistence nativo (RNF-6). |
+| **Firebase Auth** | Staff: email/password. **Huésped: `signInAnonymously()`** — vínculo vía `stay.linkedGuests[uid]`. |
+| **Security Rules** | Validador de tokens: `get` de `linkTokens` solo si vigente/no consumido/no revocado; update solo `consumedBy = request.auth.uid`; vínculo solo `linkedGuests[propio uid]`; roles staff leídos del doc `staff/{uid}` — sin custom claims. |
+| **Cloud Messaging (FCM)** | SDK integrado; **entrega server-side a fase 2** (requiere trigger). En MVP el stream actualiza el itinerario en vivo + notificaciones locales posibles. |
+| **Cloud Storage** | Fotos de guías, actividades, fundación. |
 | **Crashlytics + Analytics** | RNF-10. |
-| **(Fase 2)** | Functions para flyover 3D; Storage para MBTiles/GPX. |
+| ~~Cloud Functions~~ | **Fase 2** (Blaze): código ya escrito en `functions/` (`generateLinkToken`, `redeemLinkToken`, `revokeLinkToken`, `notifyItineraryChange`, `setStaffClaims`) — desplegar cuando se habilite. |
 
 ## Offline-first (RNF-6)
 
@@ -27,8 +32,8 @@
 
 | Puerto (domain) | Adaptador hoy |
 |---|---|
-| `AuthRepository` | `FirebaseAuthDataSource` (staff pwd + custom token huésped) |
-| `LinkTokenRepository` | `FunctionsLinkTokenDataSource` (generate/redeem/revoke) |
+| `AuthRepository` | `FirebaseAuthDataSource` (staff pwd + **auth anónima** huésped; rol staff desde doc `staff/{uid}`) |
+| `LinkTokenRepository` | `FirestoreLinkTokenDataSource` (token aleatorio 192 bits; canje validado por rules) |
 | `StayRepository` | `FirestoreStayDataSource` |
 | `ItineraryRepository` | `FirestoreItineraryDataSource` (stream de actividades + etapas) |
 | `ActivityCatalogRepository` | `FirestoreActivityDataSource` |
@@ -42,15 +47,22 @@
 | `SessionCache` / `OfflineQueue` | `HiveSessionCache`, `HiveOfflineQueue` |
 | `ConnectivityService` | `ConnectivityPlusService` |
 
-## Seguridad
+## Seguridad (MVP sin Functions)
 
-- QR de registro: token opaco ≥128 bits con expiración corta, doc en
-  `linkTokens` no legible por cliente; canje solo vía `redeemLinkToken`
-  que emite custom token de Auth ligado al `stayId`.
-- Rules de Firestore según matriz de `05`; rol staff vía custom claims
-  (`staff.role`, `staff.hotelId`) seteados por Function.
-- Perfil médico: reglas limitan lectura; el guía lee vista resumida
-  (Function `getGroupMedicalSummary` o colección derivada).
+- QR de registro: token opaco **192 bits** (doc id de `linkTokens`),
+  expiración ≤ 48 h. Anti-enumeración: `list` denegado; `get` solo si el
+  token está vigente. El canje es una transacción de rules: solo
+  `consumedAt + consumedBy = request.auth.uid`.
+- Roles staff: doc `staff/{uid}` con `{hotelId, role}` leído por `get()`
+  en rules. Sin custom claims (eso sería fase 2 con `setStaffClaims`).
+- Vínculo huésped: `stay.linkedGuests[uid]=true`; el huésped solo puede
+  agregar su propio uid (diff restringido en rules).
+- Perfil médico: `staff/{uid}` + roles limitan lectura; resumen de guía
+  vía colección derivada si hace falta.
+- Limitaciones aceptadas del MVP (recuperables en fase 2 con Functions):
+  canje no atómico extremo a extremo, sesión del huésped sin revocación
+  server-side (se controla por `checkOut` y revocación del staff),
+  notificaciones push server-side.
 
 ## Migración de backend (prueba de la arquitectura)
 
@@ -68,16 +80,17 @@ Hecho:
   `initDataFirebase()`. Nada de `firebase_*` en `domain`/`presentation`.
 - `google-services.json` + `GoogleService-Info.plist` en cada app
   (gitignored); google-services plugin aplicado, `minSdk = 23`.
-- `firestore.rules` + `firestore.indexes.json` en raíz, `.firebaserc` →
-  proyecto por defecto. Emuladores configurados en `firebase.json`.
-- `functions/` (TS): `generateLinkToken`, `redeemLinkToken` (custom token
-  con claim `stayId`), `revokeLinkToken`, `notifyItineraryChange`
-  (trigger → FCM), `setStaffClaims`. Compila con `npm run build`.
+- `firestore.rules` (MVP sin Functions: auth anónima + staff doc +
+  linkedGuests) + `firestore.indexes.json` en raíz; compilación
+  verificada con `firebase deploy --dry-run`.
+- `functions/` (TS): código de fase 2 escrito (`generateLinkToken`,
+  `redeemLinkToken`, `revokeLinkToken`, `notifyItineraryChange`,
+  `setStaffClaims`) — compila, **no se despliega** en MVP.
 - `FirebaseSyncService`: vacía la cola offline al recuperar señal.
 - Swap fake↔firebase: `--dart-define=USE_FAKE_BACKEND=true`.
 
 Pendiente (requiere acciones en consola):
-- Habilitar Auth Email/Password + crear usuarios staff.
-- Ejecutar `setStaffClaims` para asignar `{role, hotelId}` a cada staff.
-- `firebase deploy --only firestore:rules,firestore:indexes,functions`.
-- Habilitar FCM/APNs (subir key de Apple) para push en iOS.
+- Habilitar Auth **Email/Password** y **Anonymous** + crear usuarios staff.
+- Crear docs `staff/{uid}` con `{hotelId, role}` para el equipo.
+- `firebase deploy --only firestore:rules,firestore:indexes`.
+- Fase 2: habilitar Blaze → deploy functions → FCM/APNs.

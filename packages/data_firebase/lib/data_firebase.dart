@@ -3,7 +3,6 @@
 library;
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:cloud_functions/cloud_functions.dart';
 import 'package:core/core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -11,11 +10,13 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 
 import 'firebase_options_guest.dart' as guest_opts;
 import 'firebase_options_staff.dart' as staff_opts;
-import 'src/auth_and_functions.dart';
+import 'src/auth_datasource.dart';
+import 'src/fcm_service.dart';
 import 'src/firestore_datasources.dart';
 import 'src/sync_service.dart';
 
-export 'src/auth_and_functions.dart';
+export 'src/auth_datasource.dart';
+export 'src/fcm_service.dart';
 export 'src/firestore_datasources.dart';
 export 'src/sync_service.dart';
 
@@ -38,7 +39,7 @@ final class FirebaseBindings {
   });
 
   final FirebaseAuthDataSource auth;
-  final FunctionsLinkTokenDataSource linkTokens;
+  final FirestoreLinkTokenDataSource linkTokens;
   final FirestoreStayDataSource stays;
   final FirestoreItineraryDataSource itinerary;
   final FirestoreActivityDataSource catalog;
@@ -72,7 +73,6 @@ Future<FirebaseBindings> initDataFirebase({
   );
 
   final db = FirebaseFirestore.instance;
-  final functions = FirebaseFunctions.instance;
   final auth = FirebaseAuth.instance;
   final fcm = FirebaseMessaging.instance;
 
@@ -88,8 +88,8 @@ Future<FirebaseBindings> initDataFirebase({
   );
 
   return FirebaseBindings(
-    auth: FirebaseAuthDataSource(auth),
-    linkTokens: FunctionsLinkTokenDataSource(functions),
+    auth: FirebaseAuthDataSource(auth, db),
+    linkTokens: FirestoreLinkTokenDataSource(db, auth),
     stays: stays,
     itinerary: FirestoreItineraryDataSource(db),
     catalog: FirestoreActivityDataSource(db),

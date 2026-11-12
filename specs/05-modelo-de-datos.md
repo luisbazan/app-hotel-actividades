@@ -108,15 +108,19 @@ payload diff, createdAt
 ## Esquema Firestore (adaptador `data_firebase`)
 
 ```
+staff/{uid}                        # roles del equipo: {hotelId, role,
+                                   #   displayName, email} — leído por rules
+
 hotels/{hotelId}
   activities/{activityId}          # catálogo con i18n
   checkpoints/{checkpointId}       # códigos físicos del lodge
-  staff/{uid}                      # roles
+  staff/{id}                       # perfiles públicos de guías
   foundations/{foundationId}       # Fundación Wild Impact
 
 stays/{stayId}
   hotelId, reservationCode, roomNumber, checkIn, checkOut, status
   guest { fullName, documentId, email, phone, preferredLanguage }
+  linkedGuests { <uidAnonimo>: true }    # vínculo huésped↔estadía (MVP)
   profile { allergies[], foodRestrictions[], preferences[],
             emergencyContact{}, medicalNotes, notes, updatedAt, updatedBy }
   activities/{scheduledActivityId}          # subcolección
@@ -129,7 +133,7 @@ stays/{stayId}
   donations/{donationId}
 
 linkTokens/{token}                 # doc id = token del QR de registro
-  stayId, issuedBy, issuedAt, expiresAt, consumedAt, revoked
+  stayId, issuedBy, issuedAt, expiresAt, consumedAt, consumedBy, revoked
 
 groups/{groupId}                   # grupo guía–huéspedes del trek
   scheduledActivityId, guideId, guestStayIds[], status
@@ -140,8 +144,11 @@ guestDevices/{deviceId}            # vínculo dispositivo ↔ estadía + fcmToke
 ```
 
 Notas:
-- `linkTokens/{token}` se canjea solo por Function (`redeemLinkToken`) —
-  valida, marca `consumedAt` y devuelve custom token ligado al `stayId`.
+- **MVP sin Functions**: el canje del QR lo hace el cliente validado por
+  rules — `get` solo si vigente/no consumido/no revocado; update solo
+  `consumedAt + consumedBy = uid anónimo`; luego escribe
+  `stay.linkedGuests[uid]=true` (su único update permitido). `list` en
+  `linkTokens` está denegado (anti-enumeración; token de 192 bits).
 - `stages` puede embeberse (4-6 etapas típicas) — decidir en
   implementación; el contrato de dominio no cambia.
 - `scans` se escribe al sincronizar con `scannedAt` del dispositivo —
@@ -157,12 +164,11 @@ Notas:
 | `profile` (alergias/contacto) | lectura | lectura resumida de su grupo | RW | R |
 | `scans`, `messages`, `feedback` | escribe/lee propios | lee de su grupo | RW | R |
 | `donations` | escribe | — | R | R |
-| `linkTokens` | — (Function) | — | emitir/regenerar | — |
+| `linkTokens` | get si vigente + consume (rules) | — | emitir/regenerar | — |
 | `hotels/*/activities,checkpoints` | lectura | lectura | RW catálogo | R |
 | `staff`, `groups` | — | lee su grupo | RW | RW |
-| `auditLog` | — | — | escribe (server) | R |
+| `auditLog` | — | — | escribe | R |
 
-Escrituras sensibles (emitir/regenerar LinkToken, canjear token→sesión,
-donación `paid`) van por Cloud Functions. La app huésped nunca lee
-`linkTokens` directo: envía el token escaneado a `redeemLinkToken` y
-recibe un custom token de Auth ligado al `stayId`.
+En fase 2 (Functions) el canje vuelve a ser server-side: `redeemLinkToken`
+valida y emite custom token ligado al `stayId` — el dominio y las vistas
+no cambian, solo el adaptador.

@@ -2,49 +2,70 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // ══ MVP sin Cloud Functions (plan Spark) ════════════════════
+    // - Huésped: auth anónima; el vínculo a su estadía es
+    //   stays/{id}.linkedGuests[uid]=true (solo puede agregarse a sí
+    //   mismo, y solo tras consumir un linkToken válido).
+    // - Staff: rol leído del doc staff/{uid} vía get() en rules.
+    // - linkTokens nunca es "list" (anti-enumeración); get solo si el
+    //   token sigue vigente o el lector es staff.
+
     // ── Helpers ────────────────────────────────────────────────
     function signedIn() {
       return request.auth != null;
     }
-    // Staff tiene custom claims {role, hotelId} seteados por Function.
-    function staffRole() {
-      return request.auth.token.get('role', null);
+    function staffRef() {
+      return /databases/$(database)/documents/staff/$(request.auth.uid);
     }
     function isStaff() {
-      return signedIn() && staffRole() != null;
+      return signedIn() && exists(staffRef());
     }
-    function hotelId() {
-      return request.auth.token.get('hotelId', '');
+    function staffData() {
+      return get(staffRef()).data;
     }
-    function sameHotel(hotelId_) {
-      return isStaff() && hotelId() == hotelId_;
+    function role() {
+      return staffData().role;
     }
     function hasRole(roles) {
-      return isStaff() && staffRole() in roles;
+      return isStaff() && role() in roles;
     }
-    // El huésped autenticado por custom token lleva claim stayId.
-    function guestStayId() {
-      return request.auth.token.get('stayId', '');
-    }
-    function isGuestOf(stayId) {
-      return signedIn() && guestStayId() == stayId;
+    function sameHotel(hotelId_) {
+      return isStaff() && staffData().hotelId == hotelId_;
     }
     function stayHotel(stayId) {
-      return get(/databases/$(database)/documents/stays/$(stayId)).data.hotelId;
+      return get(/databases/$(database)/documents/stays/$(stayId))
+          .data.hotelId;
+    }
+    function isGuestOf(stayId) {
+      return signedIn()
+          && request.auth.uid in get(
+              /databases/$(database)/documents/stays/$(stayId))
+              .data.get('linkedGuests', {});
+    }
+
+    // ── Staff (directorio de roles; claims manuales en fase 2) ──
+    match /staff/{uid} {
+      allow get: if signedIn()
+          && (request.auth.uid == uid
+              || sameHotel(resource.data.hotelId));
+      allow list: if isStaff();
+      allow write: if hasRole(['admin']);
     }
 
     // ── Catálogo del hotel ─────────────────────────────────────
     match /hotels/{hotelId} {
       match /activities/{id} {
         allow read: if signedIn();
-        allow write: if sameHotel(hotelId) && hasRole(['coordinator', 'admin']);
+        allow write: if sameHotel(hotelId)
+            && hasRole(['coordinator', 'admin']);
       }
       match /checkpoints/{id} {
         allow read: if signedIn();
-        allow write: if sameHotel(hotelId) && hasRole(['coordinator', 'admin']);
+        allow write: if sameHotel(hotelId)
+            && hasRole(['coordinator', 'admin']);
       }
-      match /staff/{uid} {
-        allow read: if isStaff() && (request.auth.uid == uid || sameHotel(hotelId));
+      match /staff/{id} { // perfiles públicos de guías
+        allow read: if signedIn();
         allow write: if sameHotel(hotelId) && hasRole(['admin']);
       }
       match /foundations/{id} {
@@ -53,46 +74,90 @@ service cloud.firestore {
       }
     }
 
+    // ── Tokens de registro (QR) ────────────────────────────────
+    match /linkTokens/{token} {
+      // El huésped solo puede leer un token vigente, no revocado y no
+      // consumido — conoce el id porque lo escaneó (192 bits aleatorios).
+      allow get: if isStaff()
+          || (signedIn()
+              && resource.data.revoked == false
+              && resource.data.consumedAt == null
+              && resource.data.expiresAt > request.time);
+      allow list: if false; // anti-enumeración
+
+      // Recepción crea; expiración máx 48 h.
+      allow create: if hasRole(['reception', 'coordinator', 'admin'])
+          && request.resource.data.issuedBy == request.auth.uid
+          && request.resource.data.revoked == false
+          && request.resource.data.consumedAt == null
+          && request.resource.data.expiresAt <= request.time + duration.value(48, 'h');
+
+      // Dos caminos de update, mutuamente excluyentes:
+      // a) huésped consume el token (solo marca consumedAt + su propio uid)
+      // b) staff revoca
+      allow update: if
+          (signedIn() && !isStaff()
+              && resource.data.revoked == false
+              && resource.data.consumedAt == null
+              && resource.data.expiresAt > request.time
+              && request.resource.data.diff(resource.data).affectedKeys()
+                  .hasOnly(['consumedAt', 'consumedBy'])
+              && request.resource.data.consumedBy == request.auth.uid)
+          || (isStaff()
+              && request.resource.data.diff(resource.data).affectedKeys()
+                  .hasOnly(['revoked'])
+              && request.resource.data.revoked == true);
+      allow delete: if false;
+    }
+
     // ── Estadías ───────────────────────────────────────────────
     match /stays/{stayId} {
-      allow read: if isGuestOf(stayId) || isStaff();
-      allow create, update: if sameHotel(resource.data.hotelId)
-        && hasRole(['reception', 'coordinator', 'admin']);
+      allow get: if isStaff() || isGuestOf(stayId);
+      allow list: if isStaff();
+      allow create: if hasRole(['reception', 'coordinator', 'admin'])
+          && sameHotel(request.resource.data.hotelId);
       allow delete: if false;
 
+      // Staff edita libre; el huésped SOLO puede agregar su propio uid
+      // a linkedGuests (vínculo tras canjear el QR).
+      allow update: if sameHotel(resource.data.hotelId)
+          || (signedIn() && !isStaff()
+              && request.resource.data.diff(resource.data).affectedKeys()
+                  .hasOnly(['linkedGuests'])
+              && request.resource.data.linkedGuests
+                  .diff(resource.data.linkedGuests).affectedKeys()
+                  .hasOnly([request.auth.uid])
+              && request.resource.data.linkedGuests[request.auth.uid] == true);
+
       match /activities/{id} {
-        allow read: if isGuestOf(stayId) || isStaff();
+        allow get: if isGuestOf(stayId) || isStaff();
+        allow list: if isGuestOf(stayId) || isStaff();
         allow write: if sameHotel(stayHotel(stayId))
-          && hasRole(['coordinator', 'admin']);
+            && hasRole(['coordinator', 'admin']);
       }
       match /scans/{id} {
-        // El huésped solo escribe sus scans (subidos por sync).
         allow create: if isGuestOf(stayId)
-          && request.resource.data.stayId == stayId;
-        allow read: if isGuestOf(stayId) || isStaff();
+            && request.resource.data.stayId == stayId;
+        allow get, list: if isGuestOf(stayId) || isStaff();
         allow update, delete: if false;
       }
       match /messages/{id} {
-        allow create: if isGuestOf(stayId) || sameHotel(stayHotel(stayId));
-        allow read: if isGuestOf(stayId) || isStaff();
+        allow create: if isGuestOf(stayId)
+            || sameHotel(stayHotel(stayId));
+        allow get, list: if isGuestOf(stayId) || isStaff();
         allow update, delete: if false;
       }
       match /feedback/{id} {
         allow create: if isGuestOf(stayId);
-        allow read: if isGuestOf(stayId) || isStaff();
+        allow get, list: if isGuestOf(stayId) || isStaff();
         allow update, delete: if false;
       }
       match /donations/{id} {
         allow create: if isGuestOf(stayId)
-          && request.resource.data.status == 'pledged';
-        allow read: if isGuestOf(stayId) || isStaff();
-        allow update, delete: if false; // 'paid' solo vía Function (admin SDK)
+            && request.resource.data.status == 'pledged';
+        allow get, list: if isGuestOf(stayId) || isStaff();
+        allow update, delete: if false;
       }
-    }
-
-    // ── Tokens de registro: NUNCA acceso directo del cliente ───
-    match /linkTokens/{token} {
-      allow read, write: if false; // solo Admin SDK via Functions
     }
 
     // ── Grupos guía–huéspedes ──────────────────────────────────
@@ -101,15 +166,17 @@ service cloud.firestore {
       allow write: if hasRole(['coordinator', 'admin']);
     }
 
-    // ── Audit log: solo escritura server, lectura admin ────────
+    // ── Audit log (append-only para staff, lectura admin) ──────
     match /auditLog/{id} {
       allow read: if hasRole(['admin']);
-      allow write: if false;
+      allow create: if isStaff();
+      allow update, delete: if false;
     }
 
-    // ── Dispositivos del huésped (FCM) ─────────────────────────
+    // ── Dispositivos del huésped (FCM, fase 2) ─────────────────
     match /guestDevices/{id} {
-      allow create, update: if isGuestOf(request.resource.data.stayId);
+      allow create, update: if signedIn()
+          && request.resource.data.uid == request.auth.uid;
       allow read: if isStaff();
     }
   }
