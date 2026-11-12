@@ -11,14 +11,22 @@ import 'features/registration/presentation/registration_page.dart';
 import 'injection.dart';
 import 'l10n/app_localizations.dart';
 
+/// Backend fake para desarrollo sin Firebase:
+/// `flutter run --dart-define=USE_FAKE_BACKEND=true`
+const _useFake = bool.fromEnvironment('USE_FAKE_BACKEND');
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await configureDependencies();
+  await configureDependencies(useFakeBackend: _useFake);
 
   // Restaura sesión persistida: válida → "Hoy"; vencida → registro (RF-H2/3).
   final restored = await getIt<RestoreGuestSession>()();
   final session = restored.valueOrNull;
-  getIt.registerSingleton(GuestSessionHolder(session));
+  getIt<GuestSessionHolder>().session = session;
+  if (session != null) {
+    // Re-autentica con el custom token persistido.
+    await getIt<AuthRepository>().signInGuest(session.authToken);
+  }
 
   runApp(GuestApp(startAtHome: session != null));
 }

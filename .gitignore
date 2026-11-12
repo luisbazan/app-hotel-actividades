@@ -19,3 +19,8 @@ firestore-debug.log
 
 # Melos
 .melos_tool/
+
+# Node / Functions
+node_modules/
+functions/lib/
+functions/package-lock.json

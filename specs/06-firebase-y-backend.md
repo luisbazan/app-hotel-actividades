@@ -58,12 +58,26 @@ Cambiar a REST propio = nuevo `packages/data_rest` implementando los
 mismos puertos + cambiar bindings en `injection.dart`. `domain/` y
 `presentation/` intactos. Interfaces sin tipos Firebase.
 
-## Setup (cuando crees el proyecto)
+## Estado del setup (proyecto `andbeyond-7355f`)
 
-1. `firebase init`: Firestore, Functions (TS), Storage, FCM, Emulators.
-2. Auth: Email/Password + Custom provider.
-3. Custom claims para roles staff (seteados por Function admin).
-4. `firestore.rules` + `firestore.indexes.json` versionados en repo.
-5. `flutterfire configure` → `firebase_options.dart` **solo en
-   `data_firebase`**. Nada de `firebase_*` en `domain`/`presentation`.
-6. Emuladores para dev y tests de integración.
+Hecho:
+- Apps registradas: `com.viravira.guest_app` / `com.viravira.guestApp`
+  (huésped) y `com.viravira.staff_app` / `com.viravira.staffApp` (staff).
+- `firebase_options_guest.dart` y `firebase_options_staff.dart` viven en
+  `packages/data_firebase/lib/` — seleccionados por `VvApp` en
+  `initDataFirebase()`. Nada de `firebase_*` en `domain`/`presentation`.
+- `google-services.json` + `GoogleService-Info.plist` en cada app
+  (gitignored); google-services plugin aplicado, `minSdk = 23`.
+- `firestore.rules` + `firestore.indexes.json` en raíz, `.firebaserc` →
+  proyecto por defecto. Emuladores configurados en `firebase.json`.
+- `functions/` (TS): `generateLinkToken`, `redeemLinkToken` (custom token
+  con claim `stayId`), `revokeLinkToken`, `notifyItineraryChange`
+  (trigger → FCM), `setStaffClaims`. Compila con `npm run build`.
+- `FirebaseSyncService`: vacía la cola offline al recuperar señal.
+- Swap fake↔firebase: `--dart-define=USE_FAKE_BACKEND=true`.
+
+Pendiente (requiere acciones en consola):
+- Habilitar Auth Email/Password + crear usuarios staff.
+- Ejecutar `setStaffClaims` para asignar `{role, hotelId}` a cada staff.
+- `firebase deploy --only firestore:rules,firestore:indexes,functions`.
+- Habilitar FCM/APNs (subir key de Apple) para push en iOS.

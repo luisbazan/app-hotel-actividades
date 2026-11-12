@@ -9,17 +9,21 @@ import '../result.dart';
 
 // ── Huésped ──────────────────────────────────────────────────────
 
-/// RF-H1/H2: escanea el QR de registro → canjea token → guarda sesión.
+/// RF-H1/H2: escanea el QR de registro → canjea token → guarda sesión
+/// → autentica al huésped (custom token, sin contraseña).
 final class RedeemLinkToken {
-  const RedeemLinkToken(this._tokens, this._session);
+  const RedeemLinkToken(this._tokens, this._session, this._auth);
 
   final LinkTokenRepository _tokens;
   final SessionCache _session;
+  final AuthRepository _auth;
 
   Future<Result<GuestSession>> call(String token) async {
     final result = await _tokens.redeemToken(token);
     switch (result) {
       case Ok(:final value):
+        final signed = await _auth.signInGuest(value.authToken);
+        if (signed.isErr) return Err(signed.failureOrNull!);
         await _session.save(value);
         return Ok(value);
       case Err(:final failure):

@@ -3,6 +3,21 @@ import 'package:core/core.dart';
 /// Implementaciones fake de los puertos — permiten desarrollar y demostrar
 /// las vistas sin backend. Cuando Firebase esté listo, solo cambian los
 /// bindings en `injection.dart` (RNF-1).
+class FakeAuthRepository implements AuthRepository {
+  @override
+  Future<Result<void>> signInGuest(String authToken) async => const Ok(null);
+
+  @override
+  Future<Result<StaffUser>> signInStaff(String email, String password) =>
+      throw UnimplementedError('solo staff app');
+
+  @override
+  Future<Result<StaffUser?>> currentStaff() async => const Ok(null);
+
+  @override
+  Future<Result<void>> signOut() async => const Ok(null);
+}
+
 class FakeLinkTokenRepository implements LinkTokenRepository {
   static const demoStayId = 'demo-stay-1';
 

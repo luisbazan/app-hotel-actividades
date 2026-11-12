@@ -41,12 +41,28 @@ class _FakeSession implements SessionCache {
   }
 }
 
+class _FakeAuth implements AuthRepository {
+  @override
+  Future<Result<void>> signInGuest(String authToken) async => const Ok(null);
+
+  @override
+  Future<Result<StaffUser>> signInStaff(String e, String p) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<StaffUser?>> currentStaff() async => const Ok(null);
+
+  @override
+  Future<Result<void>> signOut() async => const Ok(null);
+}
+
 void main() {
   group('RedeemLinkToken', () {
     test('guarda la sesión cuando el token es válido', () async {
       final tokens = _FakeTokens();
       final session = _FakeSession();
-      final result = await RedeemLinkToken(tokens, session)('qr-token');
+      final result =
+          await RedeemLinkToken(tokens, session, _FakeAuth())('qr-token');
 
       expect(result.isOk, isTrue);
       expect(session.stored?.stayId, 'stay-1');
@@ -56,7 +72,8 @@ void main() {
         () async {
       final tokens = _FakeTokens()..shouldFail = true;
       final session = _FakeSession();
-      final result = await RedeemLinkToken(tokens, session)('bad');
+      final result =
+          await RedeemLinkToken(tokens, session, _FakeAuth())('bad');
 
       expect(result.failureOrNull, isA<InvalidTokenFailure>());
       expect(session.stored, isNull);

@@ -1,0 +1,116 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helpers ────────────────────────────────────────────────
+    function signedIn() {
+      return request.auth != null;
+    }
+    // Staff tiene custom claims {role, hotelId} seteados por Function.
+    function staffRole() {
+      return request.auth.token.get('role', null);
+    }
+    function isStaff() {
+      return signedIn() && staffRole() != null;
+    }
+    function hotelId() {
+      return request.auth.token.get('hotelId', '');
+    }
+    function sameHotel(hotelId_) {
+      return isStaff() && hotelId() == hotelId_;
+    }
+    function hasRole(roles) {
+      return isStaff() && staffRole() in roles;
+    }
+    // El huésped autenticado por custom token lleva claim stayId.
+    function guestStayId() {
+      return request.auth.token.get('stayId', '');
+    }
+    function isGuestOf(stayId) {
+      return signedIn() && guestStayId() == stayId;
+    }
+    function stayHotel(stayId) {
+      return get(/databases/$(database)/documents/stays/$(stayId)).data.hotelId;
+    }
+
+    // ── Catálogo del hotel ─────────────────────────────────────
+    match /hotels/{hotelId} {
+      match /activities/{id} {
+        allow read: if signedIn();
+        allow write: if sameHotel(hotelId) && hasRole(['coordinator', 'admin']);
+      }
+      match /checkpoints/{id} {
+        allow read: if signedIn();
+        allow write: if sameHotel(hotelId) && hasRole(['coordinator', 'admin']);
+      }
+      match /staff/{uid} {
+        allow read: if isStaff() && (request.auth.uid == uid || sameHotel(hotelId));
+        allow write: if sameHotel(hotelId) && hasRole(['admin']);
+      }
+      match /foundations/{id} {
+        allow read: if signedIn();
+        allow write: if sameHotel(hotelId) && hasRole(['admin']);
+      }
+    }
+
+    // ── Estadías ───────────────────────────────────────────────
+    match /stays/{stayId} {
+      allow read: if isGuestOf(stayId) || isStaff();
+      allow create, update: if sameHotel(resource.data.hotelId)
+        && hasRole(['reception', 'coordinator', 'admin']);
+      allow delete: if false;
+
+      match /activities/{id} {
+        allow read: if isGuestOf(stayId) || isStaff();
+        allow write: if sameHotel(stayHotel(stayId))
+          && hasRole(['coordinator', 'admin']);
+      }
+      match /scans/{id} {
+        // El huésped solo escribe sus scans (subidos por sync).
+        allow create: if isGuestOf(stayId)
+          && request.resource.data.stayId == stayId;
+        allow read: if isGuestOf(stayId) || isStaff();
+        allow update, delete: if false;
+      }
+      match /messages/{id} {
+        allow create: if isGuestOf(stayId) || sameHotel(stayHotel(stayId));
+        allow read: if isGuestOf(stayId) || isStaff();
+        allow update, delete: if false;
+      }
+      match /feedback/{id} {
+        allow create: if isGuestOf(stayId);
+        allow read: if isGuestOf(stayId) || isStaff();
+        allow update, delete: if false;
+      }
+      match /donations/{id} {
+        allow create: if isGuestOf(stayId)
+          && request.resource.data.status == 'pledged';
+        allow read: if isGuestOf(stayId) || isStaff();
+        allow update, delete: if false; // 'paid' solo vía Function (admin SDK)
+      }
+    }
+
+    // ── Tokens de registro: NUNCA acceso directo del cliente ───
+    match /linkTokens/{token} {
+      allow read, write: if false; // solo Admin SDK via Functions
+    }
+
+    // ── Grupos guía–huéspedes ──────────────────────────────────
+    match /groups/{groupId} {
+      allow read: if isStaff();
+      allow write: if hasRole(['coordinator', 'admin']);
+    }
+
+    // ── Audit log: solo escritura server, lectura admin ────────
+    match /auditLog/{id} {
+      allow read: if hasRole(['admin']);
+      allow write: if false;
+    }
+
+    // ── Dispositivos del huésped (FCM) ─────────────────────────
+    match /guestDevices/{id} {
+      allow create, update: if isGuestOf(request.resource.data.stayId);
+      allow read: if isStaff();
+    }
+  }
+}
