@@ -1,0 +1,28 @@
+name: vira_vira_monorepo
+publish_to: none
+
+environment:
+  sdk: ^3.10.0
+
+workspace:
+  - apps/guest_app
+  - apps/staff_app
+  - packages/core
+  - packages/app_local
+  - packages/data_firebase
+  - packages/design_system
+
+dev_dependencies:
+  melos: ^8.10.1
+
+melos:
+  scripts:
+    analyze:
+      run: melos exec -- dart analyze
+      description: Analyze all packages and apps.
+    test:
+      run: melos exec --dir-exists=test -- flutter test
+      description: Run tests in all packages that have them.
+    format:
+      run: melos exec -- dart format .
+      description: Format all packages and apps.

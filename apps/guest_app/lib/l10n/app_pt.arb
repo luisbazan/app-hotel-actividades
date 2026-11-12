@@ -1,0 +1,41 @@
+{
+  "@@locale": "pt",
+  "appTitle": "Vira Vira",
+  "welcomeTitle": "Bem-vindo ao Vira Vira",
+  "welcomeSubtitle": "Escaneie o código entregue na recepção para ver sua estadia.",
+  "chooseLanguage": "Escolha seu idioma",
+  "scanRegistrationCode": "Escanear código de registro",
+  "scanCodeTitle": "Escanear código",
+  "scanCodeHint": "Aponte para o código mostrado na recepção.",
+  "requiresConnection": "O registro precisa de conexão.",
+  "invalidCode": "Código inválido ou expirado. Peça um novo na recepção.",
+  "askReception": "Não tem um código? Peça na recepção.",
+  "navToday": "Hoje",
+  "navStay": "Minha estadia",
+  "navImpact": "Impacto",
+  "navLodge": "Lodge",
+  "savedOffline": "Salvo sem sinal",
+  "goodMorning": "Bom dia, {name}",
+  "@goodMorning": {
+    "placeholders": {"name": {"type": "String"}}
+  },
+  "nextUpIn": "A seguir · em {time}",
+  "@nextUpIn": {
+    "placeholders": {"time": {"type": "String"}}
+  },
+  "bringList": "Estou levando",
+  "itemsReady": "{done} de {total} prontos",
+  "@itemsReady": {
+    "placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "laterToday": "Mais tarde",
+  "details": "Detalhes",
+  "mapOffline": "Mapa offline",
+  "call": "Ligar",
+  "help": "Ajuda",
+  "ratingPoor": "Ruim",
+  "ratingNeutral": "Regular",
+  "ratingGood": "Bom",
+  "ratingExcellent": "Excelente",
+  "comingSoon": "Em breve"
+}

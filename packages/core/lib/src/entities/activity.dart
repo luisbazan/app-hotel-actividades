@@ -1,0 +1,181 @@
+import 'package:equatable/equatable.dart';
+
+import 'localized_text.dart';
+
+enum Difficulty { easy, moderate, hard }
+
+enum ScheduledActivityStatus { pending, confirmed, inProgress, done, cancelled }
+
+/// Actividad del catálogo del hotel.
+final class Activity extends Equatable {
+  const Activity({
+    required this.id,
+    required this.hotelId,
+    required this.name,
+    required this.description,
+    required this.meetingPoint,
+    required this.durationMinutes,
+    this.distanceKm,
+    this.difficulty = Difficulty.moderate,
+    this.whatToBring = const [],
+    this.imageUrl,
+    this.isActive = true,
+  });
+
+  final String id;
+  final String hotelId;
+  final LocalizedText name;
+  final LocalizedText description;
+  final String meetingPoint;
+  final int durationMinutes;
+  final double? distanceKm;
+  final Difficulty difficulty;
+  final List<LocalizedText> whatToBring;
+  final String? imageUrl;
+  final bool isActive;
+
+  @override
+  List<Object?> get props => [
+        id,
+        hotelId,
+        name,
+        description,
+        meetingPoint,
+        durationMinutes,
+        distanceKm,
+        difficulty,
+        whatToBring,
+        imageUrl,
+        isActive,
+      ];
+}
+
+/// Etapa de una actividad guiada (Paso N de M).
+final class ActivityStage extends Equatable {
+  const ActivityStage({
+    required this.order,
+    required this.name,
+    this.description = '',
+    this.scheduledTime,
+    this.pointOfInterest,
+  });
+
+  final int order;
+  final LocalizedText name;
+  final String description;
+  final DateTime? scheduledTime;
+  final String? pointOfInterest;
+
+  @override
+  List<Object?> get props =>
+      [order, name, description, scheduledTime, pointOfInterest];
+}
+
+final class Guide extends Equatable {
+  const Guide({
+    required this.id,
+    required this.displayName,
+    this.photoUrl,
+    this.yearsExperience,
+    this.specialty = '',
+    this.languages = const [],
+    this.bio = '',
+  });
+
+  final String id;
+  final String displayName;
+  final String? photoUrl;
+  final int? yearsExperience;
+  final String specialty;
+  final List<String> languages;
+  final String bio;
+
+  @override
+  List<Object?> get props => [
+        id,
+        displayName,
+        photoUrl,
+        yearsExperience,
+        specialty,
+        languages,
+        bio,
+      ];
+}
+
+/// Aviso destacado de cambio de horario ("Nuevo horario: se movió…", RF-H7).
+final class ChangeNotice extends Equatable {
+  const ChangeNotice({
+    required this.message,
+    required this.changedBy,
+    required this.changedAt,
+    this.previousStart,
+  });
+
+  final LocalizedText message;
+  final String changedBy;
+  final DateTime changedAt;
+  final DateTime? previousStart;
+
+  @override
+  List<Object?> get props => [message, changedBy, changedAt, previousStart];
+}
+
+/// Actividad asignada a la estadía de un huésped, con guía y etapas.
+final class ScheduledActivity extends Equatable {
+  const ScheduledActivity({
+    required this.id,
+    required this.stayId,
+    required this.activity,
+    required this.scheduledStart,
+    this.scheduledEnd,
+    this.guide,
+    this.groupId,
+    this.meetingPoint = '',
+    this.status = ScheduledActivityStatus.pending,
+    this.stages = const [],
+    this.changeNotice,
+    this.staffNotes = '',
+  });
+
+  final String id;
+  final String stayId;
+  final Activity activity;
+  final Guide? guide;
+  final String? groupId;
+  final DateTime scheduledStart;
+  final DateTime? scheduledEnd;
+  final String meetingPoint;
+  final ScheduledActivityStatus status;
+  final List<ActivityStage> stages;
+  final ChangeNotice? changeNotice;
+  final String staffNotes;
+
+  /// Índice de la etapa actual (para "Paso N de M" en el trek activo).
+  int get currentStageIndex {
+    final now = DateTime.now();
+    var index = 0;
+    for (final stage in stages) {
+      final t = stage.scheduledTime;
+      if (t != null && now.isAfter(t)) {
+        index = stage.order;
+      }
+    }
+    return index;
+  }
+
+  @override
+  List<Object?> get props => [
+        id,
+        stayId,
+        activity,
+        guide,
+        groupId,
+        scheduledStart,
+        scheduledEnd,
+        meetingPoint,
+        status,
+        stages,
+        changeNotice,
+        staffNotes,
+      ];
+}

@@ -1,0 +1,41 @@
+{
+  "@@locale": "en",
+  "appTitle": "Vira Vira",
+  "welcomeTitle": "Welcome to Vira Vira",
+  "welcomeSubtitle": "Scan the code reception gave you to see your stay.",
+  "chooseLanguage": "Choose your language",
+  "scanRegistrationCode": "Scan registration code",
+  "scanCodeTitle": "Scan code",
+  "scanCodeHint": "Point at the code reception showed you.",
+  "requiresConnection": "Registration needs a connection.",
+  "invalidCode": "Invalid or expired code. Ask reception for a new one.",
+  "askReception": "No code? Ask at reception.",
+  "navToday": "Today",
+  "navStay": "My stay",
+  "navImpact": "Impact",
+  "navLodge": "Lodge",
+  "savedOffline": "Saved offline",
+  "goodMorning": "Good morning, {name}",
+  "@goodMorning": {
+    "placeholders": {"name": {"type": "String"}}
+  },
+  "nextUpIn": "Up next · in {time}",
+  "@nextUpIn": {
+    "placeholders": {"time": {"type": "String"}}
+  },
+  "bringList": "I'm bringing",
+  "itemsReady": "{done} of {total} ready",
+  "@itemsReady": {
+    "placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "laterToday": "Later",
+  "details": "Details",
+  "mapOffline": "Offline map",
+  "call": "Call",
+  "help": "Help",
+  "ratingPoor": "Poor",
+  "ratingNeutral": "Neutral",
+  "ratingGood": "Good",
+  "ratingExcellent": "Excellent",
+  "comingSoon": "Coming soon"
+}
