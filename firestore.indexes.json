@@ -9,20 +9,6 @@
       ]
     },
     {
-      "collectionGroup": "activities",
-      "queryScope": "COLLECTION_GROUP",
-      "fields": [
-        { "fieldPath": "groupId", "order": "ASCENDING" }
-      ]
-    },
-    {
-      "collectionGroup": "checkpoints",
-      "queryScope": "COLLECTION_GROUP",
-      "fields": [
-        { "fieldPath": "code", "order": "ASCENDING" }
-      ]
-    },
-    {
       "collectionGroup": "messages",
       "queryScope": "COLLECTION",
       "fields": [
