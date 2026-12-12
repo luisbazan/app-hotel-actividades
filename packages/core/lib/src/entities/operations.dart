@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import 'localized_text.dart';
+import 'stay.dart';
 
 enum CheckpointKind { trailCheckpoint, menu, signup, info }
 
@@ -172,10 +173,19 @@ final class LinkToken extends Equatable {
     required this.expiresAt,
     this.consumedAt,
     this.revoked = false,
+    this.guestId = '',
+    this.room = false,
   });
 
   final String token;
   final String stayId;
+
+  /// Huésped ([Guest.id]) al que pertenece el QR — un QR por persona.
+  final String guestId;
+
+  /// QR de la habitación: lo escanea todo el grupo y cada uno elige
+  /// su nombre en la app (no se consume al canjearlo).
+  final bool room;
   final String issuedBy;
   final DateTime issuedAt;
   final DateTime expiresAt;
@@ -184,7 +194,7 @@ final class LinkToken extends Equatable {
 
   @override
   List<Object?> get props =>
-      [token, stayId, issuedBy, issuedAt, expiresAt, consumedAt, revoked];
+      [token, stayId, guestId, room, issuedBy, issuedAt, expiresAt, consumedAt, revoked];
 }
 
 /// Sesión del huésped tras canjear el QR de registro.
@@ -194,6 +204,8 @@ final class GuestSession extends Equatable {
     required this.authToken,
     required this.expiresAt,
     this.guestName = '',
+    this.guestId = '',
+    this.chooseFrom = const [],
   });
 
   final String stayId;
@@ -201,13 +213,76 @@ final class GuestSession extends Equatable {
   final DateTime expiresAt;
   final String guestName;
 
+  /// Huésped que usa este dispositivo. Vacío en sesiones anteriores al
+  /// QR por persona (ve el itinerario de todo el grupo).
+  final String guestId;
+
+  /// QR de la habitación: huéspedes entre los que elige quien abre la
+  /// app («¿Quién eres?»). No se persiste.
+  final List<Guest> chooseFrom;
+
+  bool get needsGuestChoice => guestId.isEmpty && chooseFrom.isNotEmpty;
+
   bool get isExpired => DateTime.now().isAfter(expiresAt);
 
+  GuestSession asGuest(Guest guest) => GuestSession(
+    stayId: stayId,
+    authToken: authToken,
+    expiresAt: expiresAt,
+    guestName: guest.firstName,
+    guestId: guest.id,
+  );
+
   @override
-  List<Object?> get props => [stayId, authToken, expiresAt, guestName];
+  List<Object?> get props =>
+      [stayId, authToken, expiresAt, guestName, guestId, chooseFrom];
 }
 
 enum StaffRole { reception, coordinator, guide, admin }
+
+/// Funcionalidades de la staff app que se habilitan por rol (RBAC).
+enum StaffPermission {
+  /// Llegadas del día, escaneo de pasaporte y check-in.
+  checkIn,
+
+  /// Enviar la ficha (Activity Planning) a la bandeja o a un guía.
+  sendToGuide,
+
+  /// Programar actividades en el itinerario de una estadía.
+  scheduleActivities,
+
+  /// Crear y editar actividades y guías del catálogo.
+  manageCatalog,
+
+  /// Agenda y roster del guía.
+  guideAgenda,
+}
+
+const _receptionPermissions = {
+  StaffPermission.checkIn,
+  StaffPermission.sendToGuide,
+};
+
+/// Administración = recepción + catálogo (actividades y guías).
+const rolePermissions = <StaffRole, Set<StaffPermission>>{
+  StaffRole.reception: _receptionPermissions,
+  StaffRole.coordinator: {
+    ..._receptionPermissions,
+    StaffPermission.scheduleActivities,
+  },
+  StaffRole.admin: {
+    ..._receptionPermissions,
+    StaffPermission.scheduleActivities,
+    StaffPermission.manageCatalog,
+  },
+  StaffRole.guide: {StaffPermission.guideAgenda},
+};
+
+extension StaffRolePermissions on StaffRole {
+  Set<StaffPermission> get permissions => rolePermissions[this] ?? const {};
+
+  bool can(StaffPermission p) => permissions.contains(p);
+}
 
 final class StaffUser extends Equatable {
   const StaffUser({
@@ -216,6 +291,7 @@ final class StaffUser extends Equatable {
     required this.displayName,
     required this.hotelId,
     required this.role,
+    this.guideId,
   });
 
   final String uid;
@@ -224,8 +300,15 @@ final class StaffUser extends Equatable {
   final String hotelId;
   final StaffRole role;
 
+  /// Perfil de guía vinculado (solo rol guide) — apunta al doc
+  /// hotels/{hotelId}/staff/{guideId} con foto, bio, idiomas.
+  final String? guideId;
+
+  bool can(StaffPermission p) => role.can(p);
+
   @override
-  List<Object?> get props => [uid, email, displayName, hotelId, role];
+  List<Object?> get props =>
+      [uid, email, displayName, hotelId, role, guideId];
 }
 
 /// Evento de auditoría (RNF-8): quién, qué, cuándo.

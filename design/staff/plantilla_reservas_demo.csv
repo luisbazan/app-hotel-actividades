@@ -1,0 +1,7 @@
+Reserva,Habitación,Check-in,Check-out,Programa,Agencia,Notas agencia,Titular,Nombres,Apellidos,N° pasaporte,Nacionalidad,Email,Teléfono,Idioma
+EL-4471,12,2026-11-24,2026-11-28,All inclusive 4 noches,Abercrombie & Kent,"Pareja de luna de miel, prefieren actividades suaves el primer día",SI,Sarah,Miller,X1234567,USA,sarah.miller@example.com,+1 555 0100,en
+EL-4471,12,2026-11-24,2026-11-28,,,,NO,Jan,Miller,C01X00T47,DEU,,,de
+EL-4502,7,2026-11-25,2026-11-29,All inclusive 4 noches,Directo,,SI,Juan Pablo,Pérez,P9988776,CHL,jp.perez@example.com,+56 9 1234 5678,es
+EL-4502,7,2026-11-25,2026-11-29,,,,NO,María José,Rojas,P5544332,CHL,,,es
+EL-4502,7,2026-11-25,2026-11-29,,,,NO,Tomás,Pérez Rojas,P7766554,CHL,,,es
+EL-4519,3,2026-11-25,2026-11-27,Escapada 2 noches,Explora Travel,Vegetariana,SI,Claire,Dubois,18AB12345,FRA,claire.dubois@example.com,+33 6 12 34 56 78,fr

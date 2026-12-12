@@ -100,6 +100,15 @@ class ActivityDetailPage extends StatelessWidget {
               ),
             ),
           ],
+          if (a.trail != null && a.trail!.points.isNotEmpty) ...[
+            const SizedBox(height: VvSpacing.lg),
+            OutlinedButton.icon(
+              onPressed: () =>
+                  context.push('/activity/trail', extra: scheduled),
+              icon: const Icon(Icons.route_outlined),
+              label: Text(l10n.viewTrail),
+            ),
+          ],
           const SizedBox(height: VvSpacing.xl),
           if (scheduled.status == ScheduledActivityStatus.done)
             FilledButton.icon(

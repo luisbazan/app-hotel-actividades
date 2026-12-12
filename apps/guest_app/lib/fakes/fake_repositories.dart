@@ -10,7 +10,26 @@ class FakeAuthRepository implements AuthRepository {
   Future<Result<void>> signInGuest(String authToken) async => const Ok(null);
 
   @override
+  Future<Result<void>> relinkGuest(String stayId, {String guestId = ''}) async =>
+      const Ok(null);
+
+  @override
   Future<Result<StaffUser>> signInStaff(String email, String password) =>
+      throw UnimplementedError('solo staff app');
+
+  @override
+  Future<Result<void>> resetStaffPassword(String email) =>
+      throw UnimplementedError('solo staff app');
+
+  @override
+  Future<Result<StaffUser>> createStaffAccount({
+    required String email,
+    required String password,
+    required String displayName,
+    required String hotelId,
+    required StaffRole role,
+    String? guideId,
+  }) =>
       throw UnimplementedError('solo staff app');
 
   @override
@@ -34,12 +53,22 @@ class FakeLinkTokenRepository implements LinkTokenRepository {
       authToken: 'fake-auth-$token',
       expiresAt: DateTime.now().add(const Duration(days: 7)),
       guestName: 'Sarah',
+      guestId: demoStayId,
     ));
   }
 
   @override
-  Future<Result<LinkToken>> generateToken(String stayId, String issuedBy) =>
+  Future<Result<LinkToken>> generateToken(
+    String stayId,
+    String issuedBy, {
+    String guestId = '',
+    bool room = false,
+  }) =>
       throw UnimplementedError('solo staff app');
+
+  @override
+  Future<Result<void>> claimGuest(String stayId, String guestId) async =>
+      const Ok(null);
 
   @override
   Future<Result<void>> revokeToken(String token) => throw UnimplementedError();
@@ -243,6 +272,18 @@ class FakeCheckpointRepository implements CheckpointRepository {
   };
 
   @override
+  Future<Result<List<Checkpoint>>> fetchForHotel(String hotelId) async =>
+      Ok(_known.entries
+          .map((e) => Checkpoint(
+                id: e.key,
+                hotelId: hotelId,
+                code: e.key,
+                kind: CheckpointKind.trailCheckpoint,
+                label: e.value,
+              ))
+          .toList());
+
+  @override
   Future<Result<Checkpoint>> resolve(String code) async {
     final label = _known[code];
     if (label == null) return const Err(NotFoundFailure('código'));
@@ -280,4 +321,87 @@ class FakeCheckpointRepository implements CheckpointRepository {
       yield Ok(filter());
     }
   }
+}
+
+/// Estadía demo para el modo fake — alimenta SyncGuestData y la ficha
+/// del huésped sin backend.
+class FakeStayRepository implements StayRepository {
+  @override
+  Future<Result<Stay>> createStay(Stay stay) =>
+      throw UnimplementedError('solo staff app');
+
+  @override
+  Future<Result<Stay>> findReservationByPassport(
+          String hotelId, PassportData passport) =>
+      throw UnimplementedError('solo staff app');
+
+  @override
+  Future<Result<void>> confirmReservation(
+    String stayId, {
+    required Guest guest,
+    required List<Guest> companions,
+  }) =>
+      throw UnimplementedError('solo staff app');
+
+  @override
+  Future<Result<void>> signWaiver(String stayId) =>
+      throw UnimplementedError('solo staff app');
+
+  @override
+  Future<Result<void>> sendToGuide(String stayId, PlanningHandoff handoff) =>
+      throw UnimplementedError('solo staff app');
+
+  @override
+  Future<Result<void>> takeHandoff(
+    String stayId, {
+    required String guideId,
+    required String guideName,
+  }) =>
+      throw UnimplementedError('solo staff app');
+
+  @override
+  Future<Result<void>> updateHandoff(
+    String stayId, {
+    int? step,
+    String? access,
+    bool done = false,
+  }) =>
+      throw UnimplementedError('solo staff app');
+
+  @override
+  Future<Result<Stay>> getStay(String stayId) async {
+    final now = DateTime.now();
+    return Ok(Stay(
+      id: stayId,
+      hotelId: 'vira-vira',
+      reservationCode: 'DEMO-001',
+      roomNumber: '12',
+      guest: const Guest(
+        id: 'guest-1',
+        fullName: 'Sarah Demo',
+        documentId: 'P-000',
+      ),
+      checkIn: now,
+      checkOut: now.add(const Duration(days: 4)),
+      status: StayStatus.checkedIn,
+    ));
+  }
+
+  @override
+  Future<Result<List<StaySummary>>> searchStays(StayQuery query) =>
+      throw UnimplementedError('solo staff app');
+
+  @override
+  Future<Result<void>> checkIn(String stayId) =>
+      throw UnimplementedError('solo staff app');
+
+  @override
+  Future<Result<void>> saveProfile(
+          String stayId, GuestProfile profile) =>
+      throw UnimplementedError('solo staff app');
+
+  @override
+  Future<Result<void>> saveProfiles(String stayId, GuestProfile group,
+          Map<String, GuestProfile> perGuest) =>
+      throw UnimplementedError('solo staff app');
 }

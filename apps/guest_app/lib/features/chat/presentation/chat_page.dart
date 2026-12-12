@@ -78,6 +78,33 @@ class _ChatPageState extends State<ChatPage> {
               builder: (context, snapshot) {
                 final messages =
                     snapshot.data?.valueOrNull ?? <Message>[];
+                if (!snapshot.hasData &&
+                    snapshot.connectionState ==
+                        ConnectionState.waiting) {
+                  // Skeleton de burbujas mientras carga el historial.
+                  return ListView(
+                    padding: const EdgeInsets.all(VvSpacing.md),
+                    children: const [
+                      Align(
+                          alignment: Alignment.centerLeft,
+                          child: VvSkeleton(
+                              width: 180, height: 40,
+                              radius: VvRadii.card)),
+                      SizedBox(height: VvSpacing.sm),
+                      Align(
+                          alignment: Alignment.centerRight,
+                          child: VvSkeleton(
+                              width: 140, height: 40,
+                              radius: VvRadii.card)),
+                      SizedBox(height: VvSpacing.sm),
+                      Align(
+                          alignment: Alignment.centerLeft,
+                          child: VvSkeleton(
+                              width: 200, height: 40,
+                              radius: VvRadii.card)),
+                    ],
+                  );
+                }
                 return ListView.builder(
                   padding: const EdgeInsets.all(VvSpacing.md),
                   itemCount: messages.length,

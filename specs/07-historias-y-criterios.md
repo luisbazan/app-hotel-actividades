@@ -86,11 +86,23 @@ proteger el lugar que recorrí.
 **Como** recepcionista, **quiero** crear la cuenta del huésped y su
 perfil, **para** personalizar su estadía.
 
+> Tramo 0 (nov-2026): el flujo de recepción es pasaporte (MRZ) → reserva → Activity Planning 1-3 → firma → QR; ver `03-flujos.md` F0.
+
 - **Dado** datos de la reserva → creo estadía → emitir acceso digital.
 - **Dado** el huésped frente a mí → registro alergias, contacto de
   emergencia, preferencias → quedan con `updatedBy` = mi uid.
 - **Dado** una estadía `checkedIn` → genero QR de registro → el huésped
   lo escanea y queda vinculado; puedo regenerarlo si vence.
+- **Dado** una reserva de varios huéspedes (familia o amigos) → en
+  Activity Planning 1 y 2 lleno una vez en «Todos» → aplica a todos;
+  toco a una persona y cambio solo lo que difiere → queda personalizada.
+- **Dado** el plan por día → cada actividad es de todo el grupo por
+  defecto → puedo dejar solo a algunos participantes.
+- **Dado** que el titular firma el documento de responsabilidad → la
+  firma cubre a todo el grupo.
+- **Dado** el paso 0.6 → genero un QR por persona → cada huésped lo
+  escanea en su teléfono → su app muestra su nombre y solo sus
+  actividades, y en recepción veo quién ya usa la app.
 
 ### HU-9: Asignación guía–grupo (RF-S5..S7)
 **Como** coordinador, **quiero** asignar guía–grupo y etapas, **para**

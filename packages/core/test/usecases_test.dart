@@ -3,6 +3,8 @@ import 'package:test/test.dart';
 
 class _FakeTokens implements LinkTokenRepository {
   bool shouldFail = false;
+  List<Guest> roomGuests = const [];
+  String? claimed;
 
   @override
   Future<Result<GuestSession>> redeemToken(String token) async =>
@@ -12,12 +14,24 @@ class _FakeTokens implements LinkTokenRepository {
               stayId: 'stay-1',
               authToken: 'auth',
               expiresAt: DateTime.now().add(const Duration(days: 7)),
-              guestName: 'Sarah',
+              guestName: roomGuests.isEmpty ? 'Sarah' : '',
+              chooseFrom: roomGuests,
             ));
 
   @override
-  Future<Result<LinkToken>> generateToken(String stayId, String issuedBy) =>
+  Future<Result<LinkToken>> generateToken(
+    String stayId,
+    String issuedBy, {
+    String guestId = '',
+    bool room = false,
+  }) =>
       throw UnimplementedError();
+
+  @override
+  Future<Result<void>> claimGuest(String stayId, String guestId) async {
+    claimed = guestId;
+    return const Ok(null);
+  }
 
   @override
   Future<Result<void>> revokeToken(String token) =>
@@ -46,7 +60,26 @@ class _FakeAuth implements AuthRepository {
   Future<Result<void>> signInGuest(String authToken) async => const Ok(null);
 
   @override
+  Future<Result<void>> relinkGuest(String stayId, {String guestId = ''}) async =>
+      const Ok(null);
+
+  @override
   Future<Result<StaffUser>> signInStaff(String e, String p) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<void>> resetStaffPassword(String email) async =>
+      const Ok(null);
+
+  @override
+  Future<Result<StaffUser>> createStaffAccount({
+    required String email,
+    required String password,
+    required String displayName,
+    required String hotelId,
+    required StaffRole role,
+    String? guideId,
+  }) =>
       throw UnimplementedError();
 
   @override
@@ -109,6 +142,27 @@ void main() {
       final result = await RestoreGuestSession(cache)();
 
       expect(result.valueOrNull?.stayId, 's');
+    });
+  });
+
+  group('QR de habitación', () {
+    const jan = Guest(id: 'g2', fullName: 'Jan Miller', documentId: '');
+
+    test('no guarda la sesión hasta elegir quién es', () async {
+      final tokens = _FakeTokens()
+        ..roomGuests = const [Guest(id: 'g1', fullName: 'Sarah Miller', documentId: ''), jan];
+      final cache = _FakeSession();
+      final result =
+          await RedeemLinkToken(tokens, cache, _FakeAuth())('VVR-ROOM');
+
+      expect(result.valueOrNull?.needsGuestChoice, isTrue);
+      expect(cache.stored, isNull);
+
+      final chosen = await ChooseGuest(tokens, cache)(result.valueOrNull!, jan);
+      expect(tokens.claimed, 'g2');
+      expect(chosen.valueOrNull?.guestId, 'g2');
+      expect(chosen.valueOrNull?.guestName, 'Jan');
+      expect(cache.stored?.guestId, 'g2');
     });
   });
 }

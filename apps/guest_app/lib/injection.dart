@@ -18,18 +18,26 @@ class GuestSessionHolder {
 
 Future<void> configureDependencies({bool useFakeBackend = false}) async {
   final local = await initAppLocal();
+  final store = local.guestDataStore;
   getIt
     ..registerSingleton<SessionCache>(local.sessionCache)
     ..registerSingleton<OfflineQueue>(local.offlineQueue)
     ..registerSingleton<ConnectivityService>(ConnectivityPlusService())
+    ..registerSingleton<GuestDataStore>(store)
+    ..registerSingleton<MediaCache>(local.mediaCache)
     ..registerSingleton(GuestSessionHolder(null));
 
   if (useFakeBackend) {
     getIt
       ..registerSingleton<AuthRepository>(FakeAuthRepository())
       ..registerSingleton<LinkTokenRepository>(FakeLinkTokenRepository())
-      ..registerSingleton<ItineraryRepository>(FakeItineraryRepository())
-      ..registerSingleton<CheckpointRepository>(FakeCheckpointRepository())
+      ..registerSingleton<ItineraryRepository>(
+          LocalFirstItineraryRepository(FakeItineraryRepository(), store))
+      ..registerSingleton<StayRepository>(
+          LocalFirstStayRepository(FakeStayRepository(), store))
+      ..registerSingleton<CheckpointRepository>(
+          LocalFirstCheckpointRepository(
+              FakeCheckpointRepository(), store))
       ..registerSingleton<MessagingRepository>(FakeMessagingRepository())
       ..registerSingleton<FeedbackRepository>(FakeFeedbackRepository())
       ..registerSingleton<DonationRepository>(FakeDonationRepository());
@@ -40,11 +48,18 @@ Future<void> configureDependencies({bool useFakeBackend = false}) async {
       connectivity: ConnectivityPlusService(),
       stayIdProvider: () => getIt<GuestSessionHolder>().session?.stayId ?? '',
     );
+    // Los adaptadores remotos quedan envueltos por los decoradores
+    // local-first: la UI lee del store al instante y Firestore solo
+    // lo refresca cuando hay señal (RNF-6).
     getIt
       ..registerSingleton<AuthRepository>(fb.auth)
       ..registerSingleton<LinkTokenRepository>(fb.linkTokens)
-      ..registerSingleton<ItineraryRepository>(fb.itinerary)
-      ..registerSingleton<CheckpointRepository>(fb.checkpoints)
+      ..registerSingleton<ItineraryRepository>(
+          LocalFirstItineraryRepository(fb.itinerary, store))
+      ..registerSingleton<StayRepository>(
+          LocalFirstStayRepository(fb.stays, store))
+      ..registerSingleton<CheckpointRepository>(
+          LocalFirstCheckpointRepository(fb.checkpoints, store))
       ..registerSingleton<MessagingRepository>(fb.messaging)
       ..registerSingleton<FeedbackRepository>(fb.feedback)
       ..registerSingleton<DonationRepository>(fb.donations)
@@ -54,10 +69,14 @@ Future<void> configureDependencies({bool useFakeBackend = false}) async {
 
   getIt
     ..registerFactory(() => RedeemLinkToken(getIt(), getIt(), getIt()))
+    ..registerFactory(() => ChooseGuest(getIt(), getIt()))
     ..registerFactory(() => RestoreGuestSession(getIt()))
     ..registerFactory(() => WatchItinerary(getIt()))
     ..registerFactory(() => RecordCheckpointScan(getIt()))
     ..registerFactory(() => SendMessageQueued(getIt()))
     ..registerFactory(() => SubmitFeedback(getIt()))
-    ..registerFactory(() => PledgeDonation(getIt()));
+    ..registerFactory(() => PledgeDonation(getIt()))
+    ..registerFactory(() =>
+        SyncGuestData(getIt(), getIt(), getIt(), getIt(), getIt()))
+    ..registerFactory(() => SignOutGuest(getIt(), getIt(), getIt()));
 }

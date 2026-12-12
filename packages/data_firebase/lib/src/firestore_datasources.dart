@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:core/core.dart';
 
@@ -28,6 +30,17 @@ class FirestoreStayDataSource implements StayRepository {
 
   CollectionReference<Map<String, dynamic>> get _stays =>
       _db.collection('stays');
+
+  @override
+  Future<Result<Stay>> createStay(Stay stay) async {
+    try {
+      final ref = await _stays.add(stayToMap(stay));
+      final doc = await ref.get();
+      return Ok(stayFromDoc(doc));
+    } catch (e, st) {
+      return _guard(e, st);
+    }
+  }
 
   @override
   Future<Result<List<StaySummary>>> searchStays(StayQuery query) async {
@@ -81,6 +94,147 @@ class FirestoreStayDataSource implements StayRepository {
       String stayId, GuestProfile profile) async {
     try {
       await _stays.doc(stayId).update({'profile': profileToMap(profile)});
+      return const Ok(null);
+    } catch (e, st) {
+      return _guard(e, st);
+    }
+  }
+
+  @override
+  Future<Result<void>> saveProfiles(
+    String stayId,
+    GuestProfile group,
+    Map<String, GuestProfile> perGuest,
+  ) async {
+    try {
+      await _stays.doc(stayId).update({
+        'profile': profileToMap(group),
+        'guestProfiles': {
+          for (final e in perGuest.entries) e.key: profileToMap(e.value),
+        },
+      });
+      return const Ok(null);
+    } catch (e, st) {
+      return _guard(e, st);
+    }
+  }
+
+  @override
+  Future<Result<Stay>> findReservationByPassport(
+      String hotelId, PassportData passport) async {
+    try {
+      final snap = await _stays
+          .where('hotelId', isEqualTo: hotelId)
+          .where('status', isEqualTo: 'pending')
+          .get();
+      final candidates = snap.docs.map(stayFromDoc).toList()
+        ..sort((a, b) => a.checkIn.compareTo(b.checkIn));
+      final docMatch = passport.documentNumber.toUpperCase();
+      Stay? bySurname;
+      for (final stay in candidates) {
+        final i = matchPassportToGuest(stay, passport);
+        if (i == null) continue;
+        if (docMatch.isNotEmpty &&
+            stay.allGuests[i].documentId.toUpperCase() == docMatch) {
+          return Ok(stay);
+        }
+        bySurname ??= stay;
+      }
+      return bySurname != null
+          ? Ok(bySurname)
+          : const Err(NotFoundFailure('reserva'));
+    } catch (e, st) {
+      return _guard(e, st);
+    }
+  }
+
+  @override
+  Future<Result<void>> confirmReservation(
+    String stayId, {
+    required Guest guest,
+    required List<Guest> companions,
+  }) async {
+    try {
+      await _stays.doc(stayId).update({
+        'guest': guestToMap(guest),
+        'companions': companions.map(guestToMap).toList(),
+        'status': 'checkedIn',
+        'checkedInAt': FieldValue.serverTimestamp(),
+      });
+      return const Ok(null);
+    } catch (e, st) {
+      return _guard(e, st);
+    }
+  }
+
+  @override
+  Future<Result<void>> signWaiver(String stayId) async {
+    try {
+      await _stays
+          .doc(stayId)
+          .update({'waiverSignedAt': FieldValue.serverTimestamp()});
+      return const Ok(null);
+    } catch (e, st) {
+      return _guard(e, st);
+    }
+  }
+
+  @override
+  Future<Result<void>> sendToGuide(
+      String stayId, PlanningHandoff handoff) async {
+    try {
+      await _stays.doc(stayId).update({'handoff': handoffToMap(handoff)});
+      return const Ok(null);
+    } catch (e, st) {
+      return _guard(e, st);
+    }
+  }
+
+  @override
+  Future<Result<void>> takeHandoff(
+    String stayId, {
+    required String guideId,
+    required String guideName,
+  }) async {
+    try {
+      final ref = _stays.doc(stayId);
+      final taken = await _db.runTransaction<String?>((tx) async {
+        final snap = await tx.get(ref);
+        final h = handoffFromMap(snap.data()?['handoff']);
+        if (h == null) return '';
+        if (h.guideId != null && h.guideId != guideId) {
+          return h.guideName ?? 'otro guía';
+        }
+        tx.update(ref, {
+          'handoff.guideId': guideId,
+          'handoff.guideName': guideName,
+          'handoff.takenAt': FieldValue.serverTimestamp(),
+        });
+        return null;
+      });
+      return switch (taken) {
+        null => const Ok(null),
+        '' => const Err(NotFoundFailure('Sin ficha')),
+        final who => Err(HandoffTakenFailure(who)),
+      };
+    } catch (e, st) {
+      return _guard(e, st);
+    }
+  }
+
+  @override
+  Future<Result<void>> updateHandoff(
+    String stayId, {
+    int? step,
+    String? access,
+    bool done = false,
+  }) async {
+    try {
+      await _stays.doc(stayId).update({
+        'handoff.step': ?step,
+        'handoff.access': ?access,
+        if (done) 'handoff.doneAt': FieldValue.serverTimestamp(),
+      });
       return const Ok(null);
     } catch (e, st) {
       return _guard(e, st);
@@ -194,6 +348,111 @@ class FirestoreActivityDataSource implements ActivityCatalogRepository {
       return _guard(e, st);
     }
   }
+
+  @override
+  Future<Result<Activity>> saveActivity(Activity activity) async {
+    try {
+      final col =
+          _db.collection('hotels').doc(activity.hotelId).collection('activities');
+      final ref =
+          activity.id.isEmpty ? col.doc() : col.doc(activity.id);
+      await ref.set(activityToMap(activity), SetOptions(merge: true));
+      return Ok(activity);
+    } catch (e, st) {
+      return _guard(e, st);
+    }
+  }
+}
+
+// ── Perfiles de guía (hotels/{hotelId}/staff) ─────────────────────
+
+class FirestoreGuideDataSource implements GuideRepository {
+  FirestoreGuideDataSource(this._db);
+
+  final FirebaseFirestore _db;
+
+  CollectionReference<Map<String, dynamic>> _guides(String hotelId) =>
+      _db.collection('hotels').doc(hotelId).collection('staff');
+
+  @override
+  Future<Result<Guide>> getGuide(String guideId) async {
+    try {
+      final snap = await _db
+          .collectionGroup('staff')
+          .where(FieldPath.documentId, isEqualTo: guideId)
+          .limit(1)
+          .get();
+      if (snap.docs.isEmpty) return const Err(NotFoundFailure('guía'));
+      return Ok(guideFromMap(snap.docs.first.data(), snap.docs.first.id));
+    } catch (e, st) {
+      return _guard(e, st);
+    }
+  }
+
+  @override
+  Future<Result<void>> unlinkGuideAccount(String guideId) async {
+    try {
+      final snap = await _db
+          .collection('staff')
+          .where('guideId', isEqualTo: guideId)
+          .get();
+      for (final d in snap.docs) {
+        await d.reference.delete();
+      }
+      return const Ok(null);
+    } catch (e, st) {
+      return _guard(e, st);
+    }
+  }
+
+  @override
+  Future<Result<StaffUser?>> getGuideAccount(String guideId) async {
+    try {
+      final snap = await _db
+          .collection('staff')
+          .where('guideId', isEqualTo: guideId)
+          .limit(1)
+          .get();
+      if (snap.docs.isEmpty) return const Ok(null);
+      return Ok(
+          staffFromMap(snap.docs.first.data(), snap.docs.first.id));
+    } catch (e, st) {
+      return _guard(e, st);
+    }
+  }
+
+  @override
+  Future<Result<List<Guide>>> getGuides(String hotelId) async {
+    try {
+      final snap = await _guides(hotelId).get();
+      return Ok(snap.docs.map((d) => guideFromMap(d.data(), d.id)).toList());
+    } catch (e, st) {
+      return _guard(e, st);
+    }
+  }
+
+  @override
+  Future<Result<Guide>> saveGuide(String hotelId, Guide guide) async {
+    try {
+      final col = _guides(hotelId);
+      final ref = guide.id.isEmpty ? col.doc() : col.doc(guide.id);
+      final saved = guide.id.isEmpty
+          ? Guide(
+              id: ref.id,
+              displayName: guide.displayName,
+              photoUrl: guide.photoUrl,
+              yearsExperience: guide.yearsExperience,
+              specialty: guide.specialty,
+              languages: guide.languages,
+              bio: guide.bio,
+            )
+          : guide;
+      await ref.set(guideToMap(saved), SetOptions(merge: true));
+      return Ok(saved);
+    } catch (e, st) {
+      return _guard(e, st);
+    }
+  }
 }
 
 // ── Checkpoints (offline-first) ──────────────────────────────────
@@ -203,6 +462,20 @@ class FirestoreCheckpointDataSource implements CheckpointRepository {
 
   final FirebaseFirestore _db;
   final OfflineQueue _queue;
+
+  @override
+  Future<Result<List<Checkpoint>>> fetchForHotel(String hotelId) async {
+    try {
+      final snap = await _db
+          .collection('hotels')
+          .doc(hotelId)
+          .collection('checkpoints')
+          .get();
+      return Ok(snap.docs.map(checkpointFromDoc).toList());
+    } catch (e, st) {
+      return _guard(e, st);
+    }
+  }
 
   @override
   Future<Result<Checkpoint>> resolve(String code) async {
@@ -446,7 +719,9 @@ class FirestoreAssignmentDataSource implements AssignmentRepository {
                 })
             .toList(),
         'staffNotes': activity.staffNotes,
-      });
+        'participantIds': activity.participantIds,
+        // Al editar (p. ej. participantes) se conserva changeNotice.
+      }, SetOptions(merge: activity.id.isNotEmpty));
       return Ok(activity);
     } catch (e, st) {
       return _guard(e, st);
@@ -508,52 +783,118 @@ class FirestoreGuideOpsDataSource implements GuideOpsRepository {
 
   final FirebaseFirestore _db;
 
-  @override
-  Stream<Result<ScheduledActivity?>> watchActiveTrek(String guideId) {
-    // collectionGroup sobre activities de todas las estadías donde el
-    // guía tiene una actividad inProgress o confirmada para hoy.
-    return _db
-        .collectionGroup('activities')
-        .where('guideId', isEqualTo: guideId)
-        .where('status', whereIn: ['confirmed', 'inProgress'])
-        .limit(1)
-        .snapshots()
-        .asyncMap((snap) async {
-          if (snap.docs.isEmpty) {
-            return const Ok<ScheduledActivity?>(null);
-          }
-          try {
-            final doc = snap.docs.first;
-            final m = doc.data();
-            final stayId = doc.reference.parent.parent!.id;
-            final hotelId = m['hotelId'] as String? ?? '';
-            final actDoc = await _db
-                .collection('hotels')
-                .doc(hotelId)
-                .collection('activities')
-                .doc(m['activityId'] as String? ?? '')
-                .get();
-            if (!actDoc.exists) {
-              return const Ok<ScheduledActivity?>(null);
-            }
-            final guide = guideFromMap(
-                (await _db
-                            .collection('hotels')
-                            .doc(hotelId)
-                            .collection('staff')
-                            .doc(guideId)
-                            .get())
-                        .data() ??
-                    {},
-                guideId);
-            return Ok<ScheduledActivity?>(scheduledFromMap(
-                m, doc.id, stayId,
-                activity: activityFromDoc(actDoc), guide: guide));
-          } catch (e, st) {
-            return _guard<ScheduledActivity?>(e, st);
-          }
-        });
+  /// Resuelve el join activity + guide de un doc stays/*/activities.
+  Future<ScheduledActivity?> _joinScheduled(
+      QueryDocumentSnapshot<Map<String, dynamic>> doc,
+      String guideId) async {
+    final m = doc.data();
+    final stayId = doc.reference.parent.parent!.id;
+    final hotelId = m['hotelId'] as String? ?? '';
+    final actDoc = await _db
+        .collection('hotels')
+        .doc(hotelId)
+        .collection('activities')
+        .doc(m['activityId'] as String? ?? '')
+        .get();
+    if (!actDoc.exists) return null;
+    final guide = guideFromMap(
+        (await _db
+                    .collection('hotels')
+                    .doc(hotelId)
+                    .collection('staff')
+                    .doc(guideId)
+                    .get())
+                .data() ??
+            {},
+        guideId);
+    return scheduledFromMap(m, doc.id, stayId,
+        activity: activityFromDoc(actDoc), guide: guide);
   }
+
+  /// Fan-out por estadía: `collectionGroup('activities')` cruza
+  /// `hotels/{h}/activities` con `stays/{id}/activities`, y la rule
+  /// de esta última depende de `isGuestOf(stayId)` — variable de path
+  /// que no es demostrable en queries de grupo → 403 para todos.
+  /// En su lugar: un stream de `stays` + un stream de activities
+  /// filtrado por guía dentro de cada estadía (lista permitida a
+  /// staff porque el stayId del path es concreto).
+  Stream<Result<List<ScheduledActivity>>> _watchPerStay(
+      String guideId,
+      bool Function(ScheduledActivity sa)? include) {
+    late StreamController<Result<List<ScheduledActivity>>> ctrl;
+    final inner = <String, StreamSubscription<dynamic>>{};
+    final latest = <String, List<ScheduledActivity>>{};
+    StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? staysSub;
+
+    void emit() {
+      final out = latest.values.expand((l) => l).toList()
+        ..sort((a, b) => a.scheduledStart.compareTo(b.scheduledStart));
+      ctrl.add(Ok(out));
+    }
+
+    ctrl = StreamController<Result<List<ScheduledActivity>>>(
+      onListen: () {
+        staysSub = _db.collection('stays').snapshots().listen(
+          (snap) {
+            final ids = snap.docs.map((d) => d.id).toSet();
+            for (final id in inner.keys.toList()) {
+              if (!ids.contains(id)) {
+                inner.remove(id)?.cancel();
+                latest.remove(id);
+              }
+            }
+            for (final stayId in ids) {
+              if (inner.containsKey(stayId)) continue;
+              inner[stayId] = _db
+                  .collection('stays')
+                  .doc(stayId)
+                  .collection('activities')
+                  .where('guideId', isEqualTo: guideId)
+                  .snapshots()
+                  .listen(
+                (asnap) async {
+                  final list = <ScheduledActivity>[];
+                  for (final d in asnap.docs) {
+                    final sa = await _joinScheduled(d, guideId);
+                    if (sa != null && (include?.call(sa) ?? true)) {
+                      list.add(sa);
+                    }
+                  }
+                  latest[stayId] = list;
+                  emit();
+                },
+                onError: (e, st) =>
+                    ctrl.add(_guard<List<ScheduledActivity>>(e, st)),
+              );
+            }
+            if (inner.isEmpty) emit();
+          },
+          onError: (e, st) =>
+              ctrl.add(_guard<List<ScheduledActivity>>(e, st)),
+        );
+      },
+      onCancel: () async {
+        await staysSub?.cancel();
+        for (final s in inner.values.toList()) {
+          await s.cancel();
+        }
+      },
+    );
+    return ctrl.stream;
+  }
+
+  @override
+  Stream<Result<ScheduledActivity?>> watchActiveTrek(String guideId) =>
+      _watchPerStay(
+        guideId,
+        (sa) => sa.status == ScheduledActivityStatus.confirmed ||
+            sa.status == ScheduledActivityStatus.inProgress,
+      ).map((r) => r.map((l) => l.firstOrNull));
+
+  @override
+  Stream<Result<List<ScheduledActivity>>> watchGuideAgenda(
+          String guideId) =>
+      _watchPerStay(guideId, null);
 
   @override
   Future<Result<List<StaySummary>>> getGroupGuests(String groupId) async {

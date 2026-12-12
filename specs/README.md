@@ -43,3 +43,8 @@ Figma original: *Vira Vira – Wireframes demo (Propuesta C)*.
 - [x] Mockup P1 recibido (`design/guest/`) — faltan pantallas staff y tokens exactos de Figma
 - [x] Specs aprobadas por stakeholder (v3: sin Stay Key, registro por QR admin)
 - [x] Plan de implementación generado → `09-plan-implementacion.md`
+
+admin@viravira.cl / ViraVira-2025 
+guia@viravira.cl / Guia-2025
+andres.marcelo@viravira.cl / 41286130
+sofia.retamal@viravira.cl / 41286130

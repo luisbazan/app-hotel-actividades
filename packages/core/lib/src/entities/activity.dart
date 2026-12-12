@@ -6,6 +6,75 @@ enum Difficulty { easy, moderate, hard }
 
 enum ScheduledActivityStatus { pending, confirmed, inProgress, done, cancelled }
 
+/// Loại hoạt động trong danh mục của khách sạn (theo thực tế &Beyond
+/// Vira Vira): trekking, cưỡi ngựa, dưới nước, xe đạp, mùa đông/tuyết,
+/// trực thăng, văn hóa, sức khỏe, gia đình.
+enum ActivityCategory {
+  trekking,
+  equestrian,
+  water,
+  bike,
+  winter,
+  air,
+  culture,
+  wellness,
+  family,
+}
+
+/// Coordenada geográfica simple — sin depender de plugins en core.
+final class GeoPoint extends Equatable {
+  const GeoPoint(this.lat, this.lng);
+
+  final double lat;
+  final double lng;
+
+  @override
+  List<Object?> get props => [lat, lng];
+}
+
+/// Tipo de punto de interés sobre el sendero.
+enum TrailWaypointType {
+  start,
+  finish,
+  rest,
+  viewpoint,
+  water,
+  danger,
+  checkpoint,
+}
+
+/// Punto de interés del sendero (inicio, descanso, mirador, etc.).
+final class TrailWaypoint extends Equatable {
+  const TrailWaypoint({
+    required this.name,
+    required this.point,
+    this.type = TrailWaypointType.checkpoint,
+  });
+
+  final LocalizedText name;
+  final GeoPoint point;
+  final TrailWaypointType type;
+
+  @override
+  List<Object?> get props => [name, point, type];
+}
+
+/// Recorrido de una actividad: polyline del sendero + waypoints.
+/// Viaja dentro del paquete local del huésped → el mapa funciona
+/// sin señal (la posición sale del GPS del teléfono).
+final class Trail extends Equatable {
+  const Trail({
+    this.points = const [],
+    this.waypoints = const [],
+  });
+
+  final List<GeoPoint> points;
+  final List<TrailWaypoint> waypoints;
+
+  @override
+  List<Object?> get props => [points, waypoints];
+}
+
 /// Actividad del catálogo del hotel.
 final class Activity extends Equatable {
   const Activity({
@@ -15,10 +84,12 @@ final class Activity extends Equatable {
     required this.description,
     required this.meetingPoint,
     required this.durationMinutes,
+    this.category = ActivityCategory.trekking,
     this.distanceKm,
     this.difficulty = Difficulty.moderate,
     this.whatToBring = const [],
     this.imageUrl,
+    this.trail,
     this.isActive = true,
   });
 
@@ -28,10 +99,14 @@ final class Activity extends Equatable {
   final LocalizedText description;
   final String meetingPoint;
   final int durationMinutes;
+  final ActivityCategory category;
   final double? distanceKm;
   final Difficulty difficulty;
   final List<LocalizedText> whatToBring;
   final String? imageUrl;
+
+  /// Recorrido del sendero, si la actividad lo tiene (treks).
+  final Trail? trail;
   final bool isActive;
 
   @override
@@ -42,10 +117,12 @@ final class Activity extends Equatable {
         description,
         meetingPoint,
         durationMinutes,
+        category,
         distanceKm,
         difficulty,
         whatToBring,
         imageUrl,
+        trail,
         isActive,
       ];
 }
@@ -135,6 +212,7 @@ final class ScheduledActivity extends Equatable {
     this.stages = const [],
     this.changeNotice,
     this.staffNotes = '',
+    this.participantIds = const [],
   });
 
   final String id;
@@ -149,6 +227,32 @@ final class ScheduledActivity extends Equatable {
   final List<ActivityStage> stages;
   final ChangeNotice? changeNotice;
   final String staffNotes;
+
+  /// Huéspedes ([Guest.id]) que hacen la actividad. Vacío = todo el
+  /// grupo de la estadía.
+  final List<String> participantIds;
+
+  bool get isForWholeGroup => participantIds.isEmpty;
+
+  /// Sin [guestId] (sesión antigua o vista de staff) se muestra todo.
+  bool includes(String guestId) =>
+      guestId.isEmpty || participantIds.isEmpty || participantIds.contains(guestId);
+
+  ScheduledActivity withParticipants(List<String> ids) => ScheduledActivity(
+        id: id,
+        stayId: stayId,
+        activity: activity,
+        scheduledStart: scheduledStart,
+        scheduledEnd: scheduledEnd,
+        guide: guide,
+        groupId: groupId,
+        meetingPoint: meetingPoint,
+        status: status,
+        stages: stages,
+        changeNotice: changeNotice,
+        staffNotes: staffNotes,
+        participantIds: ids,
+      );
 
   /// Índice de la etapa actual (para "Paso N de M" en el trek activo).
   int get currentStageIndex {
@@ -177,5 +281,22 @@ final class ScheduledActivity extends Equatable {
         stages,
         changeNotice,
         staffNotes,
+        participantIds,
       ];
+}
+
+/// Códigos QR de asistencia a una actividad programada — el guía los
+/// muestra en su pantalla y el huésped los escanea con la app
+/// (quedan registrados como CheckpointScan en su estadía, con la
+/// hora real del escaneo aunque no haya señal).
+abstract final class ActivityScanCode {
+  static String start(String scheduledActivityId) =>
+      'ACT-$scheduledActivityId-IN';
+
+  static String finish(String scheduledActivityId) =>
+      'ACT-$scheduledActivityId-OUT';
+
+  static bool isActivityScan(String code) => code.startsWith('ACT-');
+
+  static bool isStart(String code) => code.endsWith('-IN');
 }

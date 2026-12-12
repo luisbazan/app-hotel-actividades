@@ -6,10 +6,50 @@ import 'tokens.dart';
 /// Tema Vira Vira: serif elegante para titulares, sans limpia para datos
 /// (specs/08). Playfair Display + Inter como stand-ins del mockup.
 abstract final class VvTheme {
-  static ThemeData light() {
+  /// Staff app (mockups definitivos dic-2026): toda la tipografía en
+  /// sans y botones de esquina redondeada en vez de píldora.
+  static ThemeData staff() {
+    final sans = GoogleFonts.figtree();
+    final base = light(serif: sans, sans: sans);
+    return base.copyWith(
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: VvColors.primary,
+          foregroundColor: VvColors.onPrimary,
+          minimumSize: const Size.fromHeight(52),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(VvRadii.field),
+          ),
+          textStyle: sans.copyWith(fontSize: 16, fontWeight: FontWeight.w600),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: VvColors.surface,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: VvSpacing.md,
+          vertical: VvSpacing.md,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(VvRadii.field),
+          borderSide: const BorderSide(color: VvColors.border),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(VvRadii.field),
+          borderSide: const BorderSide(color: VvColors.border),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(VvRadii.field),
+          borderSide: const BorderSide(color: VvColors.primary, width: 1.5),
+        ),
+      ),
+    );
+  }
+
+  static ThemeData light({TextStyle? serif, TextStyle? sans}) {
     final base = ThemeData.light(useMaterial3: true);
-    final serif = GoogleFonts.playfairDisplay();
-    final sans = GoogleFonts.inter();
+    serif ??= GoogleFonts.playfairDisplay();
+    sans ??= GoogleFonts.inter();
 
     final textTheme = base.textTheme.copyWith(
       displayMedium: serif.copyWith(

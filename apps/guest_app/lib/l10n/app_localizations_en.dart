@@ -31,6 +31,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanCodeHint => 'Point at the code reception showed you.';
 
   @override
+  String get enterCodeManually => 'Enter code manually';
+
+  @override
+  String get codeFieldHint => 'Paste the code from reception here';
+
+  @override
+  String get confirmButton => 'Confirm';
+
+  @override
   String get requiresConnection => 'Registration needs a connection.';
 
   @override
@@ -146,6 +155,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkpointScanned => 'Checkpoint recorded';
 
   @override
+  String get activityStartRegistered =>
+      'Activity start recorded — enjoy the trek!';
+
+  @override
+  String get activityReturnRegistered => 'Return recorded — welcome back';
+
+  @override
   String get syncedLabel => 'Synced';
 
   @override
@@ -215,4 +231,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lodgeInfo => 'Your base during the stay';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get exitStayTitle => 'Leave your stay?';
+
+  @override
+  String get exitStayWarning =>
+      'If you leave now you won\'t be able to see your activities or itinerary. Your registration code is single-use: to sign back in you\'ll need to ask reception for a new one.';
+
+  @override
+  String get exitConfirm => 'Yes, leave';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get stayEndedTitle => 'Your stay has ended';
+
+  @override
+  String get stayEndedBody =>
+      'Thank you for staying with us — we hope you enjoyed the experience. If you need anything, please come to reception.';
+
+  @override
+  String get viewTrail => 'View route';
+
+  @override
+  String get trailGpsOn => 'Your GPS position is active — works offline';
+
+  @override
+  String get trailGpsSearching => 'Looking for GPS signal…';
+
+  @override
+  String get trailGpsOff => 'GPS unavailable — the route still shows';
+
+  @override
+  String get trailCenterGps => 'Center on my position';
+
+  @override
+  String get whoAreYouTitle => 'Who are you?';
+
+  @override
+  String get whoAreYouBody => 'Pick your name to see your own plan.';
+
+  @override
+  String get whoAreYouError =>
+      'Couldn\'t save. Check your connection and try again.';
 }

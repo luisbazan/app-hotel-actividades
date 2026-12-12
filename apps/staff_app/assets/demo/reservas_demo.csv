@@ -1,0 +1,382 @@
+Reserva,Habitación,Check-in,Check-out,Programa,Agencia,Notas agencia,Titular,Nombres,Apellidos,N° pasaporte,Nacionalidad,Email,Teléfono,Idioma
+EL-4471,12,2026-11-24,2026-11-28,All inclusive 4 noches,Abercrombie & Kent,"Pareja de luna de miel, prefieren actividades suaves el primer día",SI,Sarah,Miller,X1234567,USA,sarah.miller@example.com,+1 555 0100,en
+EL-4471,12,2026-11-24,2026-11-28,,,,NO,Jan,Miller,C01X00T47,DEU,,,de
+EL-4502,7,2026-11-25,2026-11-29,All inclusive 4 noches,Directo,,SI,Juan Pablo,Pérez,P9988776,CHL,jp.perez@example.com,+56 9 1234 5678,es
+EL-4502,7,2026-11-25,2026-11-29,,,,NO,María José,Rojas,P5544332,CHL,,,es
+EL-4502,7,2026-11-25,2026-11-29,,,,NO,Tomás,Pérez Rojas,P7766554,CHL,,,es
+EL-4519,3,2026-11-25,2026-11-27,Escapada 2 noches,Explora Travel,Vegetariana,SI,Claire,Dubois,18AB12345,FRA,claire.dubois@example.com,+33 6 12 34 56 78,fr
+EL-5001,1,2026-11-18,2026-11-22,All inclusive 4 noches,Explora Travel,Luna de miel,SI,Felix,Becker,C98797309,DEU,felix.becker@example.com,+49 151 6577 2469,de
+EL-5001,1,2026-11-18,2026-11-22,,,,NO,Lena,Becker,C75364556,DEU,,,de
+EL-5075,5,2026-11-18,2026-11-21,Programa Relax 3 noches,Directo,Llegan tarde (vuelo 21:30 a Temuco),SI,Álvaro,Sánchez Navarro,VKH982864,ESP,alvaro.navarro@example.com,+34 6 6100 2807,es
+EL-5075,5,2026-11-18,2026-11-21,,,,NO,Álvaro,Sánchez,PJG972584,ESP,,,es
+EL-5119,7,2026-11-18,2026-11-24,Escapada 6 noches,Directo,Primera vez en Chile,SI,Jessica,Thompson,613521222,USA,jessica.thompson@example.com,+1 415 2154 3566,en
+EL-5119,7,2026-11-18,2026-11-24,,,,NO,Ethan,Anderson,378776040,USA,,,en
+EL-5119,7,2026-11-18,2026-11-24,,,,NO,James,Thompson,685424276,USA,,,en
+EL-5286,16,2026-11-18,2026-11-22,All inclusive 4 noches,Despegar,,SI,Matteo,Russo,UV4298733,ITA,matteo.russo@example.com,+39 3 8094 7931,en
+EL-5375,20,2026-11-18,2026-11-24,Escapada 6 noches,Pucón Travel,,SI,Luca,Brunner,X5434139,CHE,luca.brunner@example.com,+41 79 8891 1253,de
+EL-5375,20,2026-11-18,2026-11-24,,,,NO,Larissa,Santos,NM899143,BRA,larissa.santos@example.com,,pt
+EL-5375,20,2026-11-18,2026-11-24,,,,NO,Elias,Brunner,X3096362,CHE,,,de
+EL-5391,21,2026-11-18,2026-11-21,Programa Aventura 3 noches,Explora Travel,Solicitan traslado privado al aeropuerto,SI,Théo,Dubois,97RG38661,FRA,theo.dubois@example.com,+33 6 1651 1092,fr
+EL-5391,21,2026-11-18,2026-11-21,,,,NO,Chloé,Dubois,04UN52126,FRA,,,fr
+EL-5414,22,2026-11-18,2026-11-22,All inclusive 4 noches,Abercrombie & Kent,Interés en ascenso al volcán Villarrica,SI,Beatriz,Souza,NM194237,BRA,beatriz.souza@example.com,+55 11 1588 6868,pt
+EL-5448,24,2026-11-18,2026-11-21,All inclusive 3 noches,Directo,Solicitan traslado privado al aeropuerto,SI,Beatriz,Souza,HY121111,BRA,beatriz.souza@example.com,+55 11 1491 7850,pt
+EL-5174,10,2026-11-19,2026-11-22,Programa Aventura 3 noches,Directo,,SI,Hina,Takahashi,SN7526058,JPN,hina.takahashi@example.com,+81 90 8793 1608,en
+EL-5174,10,2026-11-19,2026-11-22,,,,NO,Sota,Takahashi,UV3832990,JPN,,,en
+EL-5331,18,2026-11-19,2026-11-21,Programa Relax 2 noches,Turismo Andes Sur,Uno de los huéspedes tiene lesión de rodilla,SI,Julieta,López Gómez,DSY641157,ARG,julieta.gomez@example.com,+54 9 11 7673 6382,es
+EL-5331,18,2026-11-19,2026-11-21,,,,NO,Julieta,López,DDM512629,ARG,,,es
+EL-5043,3,2026-11-20,2026-11-24,Programa Aventura 4 noches,Pucón Travel,Vegetariano,SI,Oliver,Clarke,720754735,GBR,oliver.clarke@example.com,+44 7700 9349 9559,en
+EL-5043,3,2026-11-20,2026-11-24,,,,NO,Isla,Clarke,906188479,GBR,,,en
+EL-5059,4,2026-11-20,2026-11-22,Escapada 2 noches,Directo,Interés en pesca con mosca,SI,Daniel,Thompson,370853867,USA,daniel.thompson@example.com,+1 415 7550 5569,en
+EL-5059,4,2026-11-20,2026-11-22,,,,NO,Megan,Thompson,179223283,USA,,,en
+EL-5104,6,2026-11-20,2026-11-23,All inclusive 3 noches,Directo,Interés en ascenso al volcán Villarrica,SI,Nicolás,Romero,ESG305703,ARG,nicolas.romero@example.com,+54 9 11 6108 9605,es
+EL-5138,8,2026-11-20,2026-11-24,Escapada 4 noches,Abercrombie & Kent,Alergia a frutos secos,SI,Julieta,Gómez López,EPB645011,ARG,julieta.lopez@example.com,+54 9 11 7109 8020,es
+EL-5138,8,2026-11-20,2026-11-24,,,,NO,Martín,Gómez,BVP584500,ARG,martin.gomez@example.com,,es
+EL-5138,8,2026-11-20,2026-11-24,,,,NO,Agustina,Gómez,LDK810133,ARG,,,es
+EL-5155,9,2026-11-20,2026-11-23,Programa Relax 3 noches,Turismo Andes Sur,,SI,Nicolás,Gómez,BGE019172,ARG,nicolas.gomez@example.com,+54 9 11 2457 8897,es
+EL-5155,9,2026-11-20,2026-11-23,,,,NO,Martina,Gómez López,TBS778545,ARG,,,es
+EL-5155,9,2026-11-20,2026-11-23,,,,NO,Sofía,Gómez,NVV293832,ARG,sofia.gomez@example.com,,es
+EL-5212,12,2026-11-20,2026-11-23,All inclusive 3 noches,Directo,Llegan tarde (vuelo 21:30 a Temuco),SI,Álvaro,Martínez Martínez,XKN842034,ESP,alvaro.martinez@example.com,+34 6 6398 7193,es
+EL-5212,12,2026-11-20,2026-11-23,,,,NO,Paula,Martínez,EKV770533,ESP,paula.martinez@example.com,,es
+EL-5237,13,2026-11-20,2026-11-23,Escapada 3 noches,Scott Dunn,Alergia a frutos secos,SI,Joaquín,Rojas,P285395989,CHL,joaquin.rojas@example.com,+56 9 3949 3302,es
+EL-5252,14,2026-11-20,2026-11-24,Programa Relax 4 noches,Cox & Kings,Interés en pesca con mosca,SI,Sara,Rossi,VM7348132,ITA,sara.rossi@example.com,+39 3 2896 5231,en
+EL-5252,14,2026-11-20,2026-11-24,,,,NO,Jessica,Anderson,347698604,USA,,,en
+EL-5264,15,2026-11-20,2026-11-23,Escapada 3 noches,Black Tomato,"Aniversario de bodas, preparar detalle en la habitación",SI,Constanza,Morales,P990841644,CHL,constanza.morales@example.com,+56 9 2477 8856,es
+EL-5264,15,2026-11-20,2026-11-23,,,,NO,Antonia,Morales,P653646048,CHL,,,es
+EL-5309,17,2026-11-20,2026-11-22,Escapada 2 noches,Pucón Travel,Alergia a frutos secos,SI,Andrés,Fuentes Contreras,P655472256,CHL,andres.contreras@example.com,+56 9 3189 2397,es
+EL-5435,23,2026-11-20,2026-11-26,All inclusive 6 noches,Cox & Kings,,SI,Olivia,Johnson,741181132,USA,olivia.johnson@example.com,+1 415 2878 5586,en
+EL-5435,23,2026-11-20,2026-11-26,,,,NO,James,Johnson,993817118,USA,,,en
+EL-5019,2,2026-11-21,2026-11-24,All inclusive 3 noches,Explora Travel,,SI,Francisca,Morales Contreras,P579906593,CHL,francisca.contreras@example.com,+56 9 6415 5744,es
+EL-5019,2,2026-11-21,2026-11-24,,,,NO,Matías,Morales,P584645060,CHL,,,es
+EL-5195,11,2026-11-21,2026-11-23,All inclusive 2 noches,Scott Dunn,Celebran cumpleaños durante la estadía,SI,Agustín,Gómez,VDN226249,ARG,agustin.gomez@example.com,+54 9 11 6282 3091,es
+EL-5195,11,2026-11-21,2026-11-23,,,,NO,Santiago,Gómez,RUT745492,ARG,santiago.gomez@example.com,,es
+EL-5356,19,2026-11-21,2026-11-24,Programa Relax 3 noches,Despegar,Vegana,SI,Megan,Davis,629721843,USA,megan.davis@example.com,+1 415 2652 2869,en
+EL-5356,19,2026-11-21,2026-11-24,,,,NO,Mariana,Zapata Ospina,DK965407,COL,,,es
+EL-5450,24,2026-11-21,2026-11-26,All inclusive 5 noches,Booking.com,,SI,Catalina,Díaz Silva,P387848299,CHL,catalina.silva@example.com,+56 9 5725 7795,es
+EL-5450,24,2026-11-21,2026-11-26,,,,NO,Javiera,Díaz,P147230143,CHL,javiera.diaz@example.com,,es
+EL-5078,5,2026-11-22,2026-11-24,Programa Aventura 2 noches,Cox & Kings,Solicitan traslado privado al aeropuerto,SI,Oliver,Clarke,566979615,GBR,oliver.clarke@example.com,+44 7700 7290 5915,en
+EL-5078,5,2026-11-22,2026-11-24,,,,NO,Madison,Martin,NM056547,CAN,,,en
+EL-5078,5,2026-11-22,2026-11-24,,,,NO,Amelia,Clarke,904880156,GBR,,,en
+EL-5334,18,2026-11-22,2026-11-28,Escapada 6 noches,Booking.com,,SI,Mariana,Zapata Zapata,EU842062,COL,mariana.zapata@example.com,+57 3 7151 1122,es
+EL-5334,18,2026-11-22,2026-11-28,,,,NO,Salomé,Zapata,RD111257,COL,,,es
+EL-5062,4,2026-11-23,2026-11-28,All inclusive 5 noches,Explora Travel,Alergia a frutos secos,SI,Gabriel,Almeida,LF781206,BRA,gabriel.almeida@example.com,+55 11 9159 7858,pt
+EL-5159,9,2026-11-23,2026-11-26,All inclusive 3 noches,Cox & Kings,Llegan tarde (vuelo 21:30 a Temuco),SI,Fernanda,Ramírez Cruz,G47147323,MEX,fernanda.cruz@example.com,+52 55 3708 5430,es
+EL-5178,10,2026-11-23,2026-11-25,Programa Relax 2 noches,Directo,,SI,Florencia,Gómez,KJR978376,ARG,florencia.gomez@example.com,+54 9 11 7854 7206,es
+EL-5178,10,2026-11-23,2026-11-25,,,,NO,Martín,Gómez,RZP034236,ARG,martin.gomez@example.com,,es
+EL-5288,16,2026-11-23,2026-11-25,All inclusive 2 noches,Directo,,SI,Andrés,Morales,P547850421,CHL,andres.morales@example.com,+56 9 3369 6707,es
+EL-5288,16,2026-11-23,2026-11-25,,,,NO,Antonia,Morales Sepúlveda,P392710017,CHL,antonia.sepulveda@example.com,,es
+EL-5288,16,2026-11-23,2026-11-25,,,,NO,Valentina,Morales,P683504061,CHL,valentina.morales@example.com,,es
+EL-5394,21,2026-11-23,2026-11-26,All inclusive 3 noches,Scott Dunn,Llegan tarde (vuelo 21:30 a Temuco),SI,Facundo,Romero Fernández,FWP928635,ARG,facundo.fernandez@example.com,+54 9 11 8226 4502,es
+EL-5394,21,2026-11-23,2026-11-26,,,,NO,Lucía,Romero,HXV332250,ARG,lucia.romero@example.com,,es
+EL-5394,21,2026-11-23,2026-11-26,,,,NO,Sofía,Romero,URG613592,ARG,,,es
+EL-5416,22,2026-11-23,2026-11-27,Programa Relax 4 noches,Explora Travel,Prefieren actividades suaves el primer día,SI,Rafael,Ribeiro,NV070487,BRA,rafael.ribeiro@example.com,+55 11 7126 1790,pt
+EL-5416,22,2026-11-23,2026-11-27,,,,NO,Juliana,Ribeiro,HM081970,BRA,,,pt
+EL-5416,22,2026-11-23,2026-11-27,,,,NO,Pedro,Almeida,FR450485,BRA,,,pt
+EL-5002,1,2026-11-24,2026-11-27,Escapada 3 noches,Black Tomato,,SI,Matteo,Ferrari,RP1698716,ITA,matteo.ferrari@example.com,+39 3 3113 1800,en
+EL-5002,1,2026-11-24,2026-11-27,,,,NO,Francesco,Ferrari,NT4697880,ITA,,,en
+EL-5022,2,2026-11-24,2026-11-27,All inclusive 3 noches,Cox & Kings,,SI,Thiago,Silva,FW110285,BRA,thiago.silva@example.com,+55 11 9869 7502,pt
+EL-5022,2,2026-11-24,2026-11-27,,,,NO,Jessica,Miller,666363228,USA,,,en
+EL-5139,8,2026-11-24,2026-11-30,Programa Relax 6 noches,Directo,Luna de miel,SI,Olivia,Anderson,101019544,USA,olivia.anderson@example.com,+1 415 1639 3691,en
+EL-5139,8,2026-11-24,2026-11-30,,,,NO,Sarah,Anderson,753921025,USA,,,en
+EL-5198,11,2026-11-25,2026-11-27,Programa Aventura 2 noches,Directo,Llegan tarde (vuelo 21:30 a Temuco),SI,Mariana,Cárdenas Ospina,UC721683,COL,mariana.ospina@example.com,+57 3 4863 6327,es
+EL-5198,11,2026-11-25,2026-11-27,,,,NO,Mariana,Cárdenas,ZP210481,COL,,,es
+EL-5268,15,2026-11-25,2026-11-27,All inclusive 2 noches,Black Tomato,"Celiaquía, menú sin gluten",SI,Ashley,Miller,426817353,USA,ashley.miller@example.com,+1 415 4591 4465,en
+EL-5268,15,2026-11-25,2026-11-27,,,,NO,Ashley,Miller,591150602,USA,ashley.miller@example.com,,en
+EL-5313,17,2026-11-25,2026-12-01,All inclusive 6 noches,Directo,,SI,Santiago,Rodríguez,VGG517768,ARG,santiago.rodriguez@example.com,+54 9 11 2457 2849,es
+EL-5313,17,2026-11-25,2026-12-01,,,,NO,Facundo,Rodríguez,XAB185397,ARG,,,es
+EL-5081,5,2026-11-26,2026-11-28,All inclusive 2 noches,Directo,,SI,Andrés,Muñoz,P889042163,CHL,andres.munoz@example.com,+56 9 2094 2718,es
+EL-5105,6,2026-11-26,2026-12-01,All inclusive 5 noches,Despegar,Vegana,SI,Camille,Martin,46HM11020,FRA,camille.martin@example.com,+33 6 8059 9069,fr
+EL-5105,6,2026-11-26,2026-12-01,,,,NO,Chloé,Martin,03AA42637,FRA,chloe.martin@example.com,,fr
+EL-5239,13,2026-11-26,2026-11-29,All inclusive 3 noches,Directo,Interés en ascenso al volcán Villarrica,SI,Oliver,Clarke,277521621,GBR,oliver.clarke@example.com,+44 7700 5303 7882,en
+EL-5358,19,2026-11-26,2026-11-28,Escapada 2 noches,Directo,Vegana,SI,Matilda,Ryan,U3488510,AUS,matilda.ryan@example.com,+61 4 7948 4777,en
+EL-5358,19,2026-11-26,2026-11-28,,,,NO,Zoe,Ryan,Y7021197,AUS,,,en
+EL-5004,1,2026-11-27,2026-12-01,All inclusive 4 noches,Directo,"Fotógrafos aficionados, interés en termas y bosque",SI,Tomás,Gómez,UJU648876,ARG,tomas.gomez@example.com,+54 9 11 8645 9376,es
+EL-5004,1,2026-11-27,2026-12-01,,,,NO,Sofía,Gómez,EXW787534,ARG,,,es
+EL-5044,3,2026-11-27,2026-12-01,All inclusive 4 noches,Directo,Celebran cumpleaños durante la estadía,SI,Juliana,Costa,NX193073,BRA,juliana.costa@example.com,+55 11 3490 3508,pt
+EL-5044,3,2026-11-27,2026-12-01,,,,NO,Gustavo,Costa,GJ728556,BRA,,,pt
+EL-5253,14,2026-11-27,2026-11-29,All inclusive 2 noches,Booking.com,Celebran cumpleaños durante la estadía,SI,James,Brown,890327069,USA,james.brown@example.com,+1 415 7002 9019,en
+EL-5253,14,2026-11-27,2026-11-29,,,,NO,Emily,Brown,327192724,USA,,,en
+EL-5253,14,2026-11-27,2026-11-29,,,,NO,Fernanda,Vargas,G67036427,MEX,,,es
+EL-5269,15,2026-11-27,2026-11-30,Programa Aventura 3 noches,Cox & Kings,Solicitan traslado privado al aeropuerto,SI,Charlie,Clarke,718164733,GBR,charlie.clarke@example.com,+44 7700 8945 1079,en
+EL-5269,15,2026-11-27,2026-11-30,,,,NO,Harry,Clarke,329844465,GBR,,,en
+EL-5379,20,2026-11-27,2026-11-30,Escapada 3 noches,Directo,Interés en ascenso al volcán Villarrica,SI,Camila,Morales,P070448149,CHL,camila.morales@example.com,+56 9 8392 2065,es
+EL-5379,20,2026-11-27,2026-11-30,,,,NO,Constanza,Contreras Contreras,P265369540,CHL,constanza.contreras@example.com,,es
+EL-5439,23,2026-11-27,2026-12-02,All inclusive 5 noches,Cox & Kings,,SI,Lucía,López,MHS674078,ARG,lucia.lopez@example.com,+54 9 11 1485 8117,es
+EL-5439,23,2026-11-27,2026-12-02,,,,NO,Ethan,Brown,933922290,USA,ethan.brown@example.com,,en
+EL-5023,2,2026-11-28,2026-12-01,Programa Relax 3 noches,Despegar,,SI,David,Johnson,280845850,USA,david.johnson@example.com,+1 415 4978 8709,en
+EL-5082,5,2026-11-28,2026-12-02,Escapada 4 noches,Directo,Celebran cumpleaños durante la estadía,SI,Facundo,Gómez,UYR306424,ARG,facundo.gomez@example.com,+54 9 11 7507 1799,es
+EL-5160,9,2026-11-28,2026-12-01,Escapada 3 noches,Pucón Travel,Alergia a frutos secos,SI,Alessandra,Chávez Quispe,430964282,PER,alessandra.quispe@example.com,+51 9 6954 3452,es
+EL-5160,9,2026-11-28,2026-12-01,,,,NO,Lachlan,Murphy,G5918381,AUS,lachlan.murphy@example.com,,en
+EL-5160,9,2026-11-28,2026-12-01,,,,NO,Jules,Dubois,41LU66271,FRA,,,fr
+EL-5181,10,2026-11-28,2026-12-04,Programa Aventura 6 noches,Turismo Andes Sur,,SI,Martina,Gómez Rodríguez,GXG743663,ARG,martina.rodriguez@example.com,+54 9 11 6000 5209,es
+EL-5216,12,2026-11-28,2026-11-30,Programa Aventura 2 noches,Explora Travel,,SI,Ximena,Vargas,G15379101,MEX,ximena.vargas@example.com,+52 55 3177 8850,es
+EL-5292,16,2026-11-28,2026-12-01,Programa Aventura 3 noches,Scott Dunn,Vegetariano,SI,Emily,Smith,598134170,USA,emily.smith@example.com,+1 415 1889 6776,en
+EL-5292,16,2026-11-28,2026-12-01,,,,NO,Hannah,Smith,249327960,USA,,,en
+EL-5395,21,2026-11-28,2026-12-01,All inclusive 3 noches,Abercrombie & Kent,Alergia a frutos secos,SI,Charlotte,Wood,903108324,GBR,charlotte.wood@example.com,+44 7700 8234 6180,en
+EL-5452,24,2026-11-28,2026-12-01,Programa Aventura 3 noches,Abercrombie & Kent,"Celiaquía, menú sin gluten",SI,Matías,Sepúlveda,P653546114,CHL,matias.sepulveda@example.com,+56 9 5377 2654,es
+EL-5452,24,2026-11-28,2026-12-01,,,,NO,José Luis,Hernández Mendoza,G31272887,MEX,,,es
+EL-5199,11,2026-11-29,2026-12-04,All inclusive 5 noches,Directo,"Aniversario de bodas, preparar detalle en la habitación",SI,Fernanda,Costa,SX757488,BRA,fernanda.costa@example.com,+55 11 1980 8052,pt
+EL-5199,11,2026-11-29,2026-12-04,,,,NO,Lucas,Costa,TD023209,BRA,,,pt
+EL-5242,13,2026-11-29,2026-12-02,Escapada 3 noches,Cox & Kings,Vegana,SI,Noah,Huber,X6205548,CHE,noah.huber@example.com,+41 79 9228 7841,de
+EL-5254,14,2026-11-29,2026-12-05,Programa Aventura 6 noches,Directo,Alergia a frutos secos,SI,Mia,Keller,X3911317,CHE,mia.keller@example.com,+41 79 1790 6830,de
+EL-5336,18,2026-11-29,2026-12-03,All inclusive 4 noches,Directo,,SI,Emiliano,Ramírez,G23196707,MEX,emiliano.ramirez@example.com,+52 55 8518 8050,es
+EL-5336,18,2026-11-29,2026-12-03,,,,NO,Emily,Thompson,785970294,USA,emily.thompson@example.com,,en
+EL-5336,18,2026-11-29,2026-12-03,,,,NO,Diego,Ramírez,G92389987,MEX,diego.ramirez@example.com,,es
+EL-5419,22,2026-11-29,2026-12-03,All inclusive 4 noches,Booking.com,,SI,Charlie,Wright,954231522,GBR,charlie.wright@example.com,+44 7700 1342 5852,en
+EL-5419,22,2026-11-29,2026-12-03,,,,NO,Isla,Wright,051975522,GBR,,,en
+EL-5063,4,2026-11-30,2026-12-06,Escapada 6 noches,Directo,"Fotógrafos aficionados, interés en termas y bosque",SI,Francisca,Silva,P499924800,CHL,francisca.silva@example.com,+56 9 2990 2576,es
+EL-5063,4,2026-11-30,2026-12-06,,,,NO,Matías,Silva,P372987112,CHL,matias.silva@example.com,,es
+EL-5063,4,2026-11-30,2026-12-06,,,,NO,Cristóbal,Silva,P640794260,CHL,,,es
+EL-5122,7,2026-11-30,2026-12-05,Programa Relax 5 noches,Directo,,SI,Rodrigo,González,P504965709,CHL,rodrigo.gonzalez@example.com,+56 9 2790 1166,es
+EL-5122,7,2026-11-30,2026-12-05,,,,NO,Constanza,González,P338792687,CHL,,,es
+EL-5142,8,2026-11-30,2026-12-06,All inclusive 6 noches,Black Tomato,Llegan tarde (vuelo 21:30 a Temuco),SI,George,Jones,423733697,GBR,george.jones@example.com,+44 7700 7050 6986,en
+EL-5142,8,2026-11-30,2026-12-06,,,,NO,Sebastián,Rojas Soto,P480594980,CHL,,,es
+EL-5220,12,2026-11-30,2026-12-05,Programa Aventura 5 noches,Black Tomato,Llegan tarde (vuelo 21:30 a Temuco),SI,Michael,Davis,529313139,USA,michael.davis@example.com,+1 415 1082 3540,en
+EL-5271,15,2026-11-30,2026-12-04,All inclusive 4 noches,Abercrombie & Kent,Llegan tarde (vuelo 21:30 a Temuco),SI,Daan,de Vries,DE3250178,NLD,daan.vries@example.com,+31 6 3497 7289,en
+EL-5361,19,2026-11-30,2026-12-04,Programa Aventura 4 noches,Expedia,,SI,Gabriel,Ribeiro,LL486925,BRA,gabriel.ribeiro@example.com,+55 11 2291 3538,pt
+EL-5361,19,2026-11-30,2026-12-04,,,,NO,Ana Beatriz,Ribeiro,JS553130,BRA,ana.ribeiro@example.com,,pt
+EL-5024,2,2026-12-01,2026-12-04,Programa Relax 3 noches,Booking.com,,SI,Diego,Flores,G55778794,MEX,diego.flores@example.com,+52 55 3260 2650,es
+EL-5024,2,2026-12-01,2026-12-04,,,,NO,Ximena,Flores,G58602145,MEX,,,es
+EL-5317,17,2026-12-01,2026-12-04,All inclusive 3 noches,Cox & Kings,,SI,Amelia,Evans,057178656,GBR,amelia.evans@example.com,+44 7700 4144 1433,en
+EL-5317,17,2026-12-01,2026-12-04,,,,NO,Isla,Evans,334551272,GBR,,,en
+EL-5453,24,2026-12-01,2026-12-03,All inclusive 2 noches,Abercrombie & Kent,Vegetariano,SI,William,Hughes,055121927,GBR,william.hughes@example.com,+44 7700 4665 5358,en
+EL-5453,24,2026-12-01,2026-12-03,,,,NO,Poppy,Walker,101298485,GBR,,,en
+EL-5046,3,2026-12-02,2026-12-04,Programa Aventura 2 noches,Black Tomato,,SI,Daniela,Ramírez Ramírez,G02269780,MEX,daniela.ramirez@example.com,+52 55 3796 4950,es
+EL-5046,3,2026-12-02,2026-12-04,,,,NO,José Luis,Ramírez,G76252807,MEX,jose.ramirez@example.com,,es
+EL-5046,3,2026-12-02,2026-12-04,,,,NO,Daniela,Ramírez,G50283166,MEX,,,es
+EL-5084,5,2026-12-02,2026-12-07,Programa Relax 5 noches,Turismo Andes Sur,"Fotógrafos aficionados, interés en termas y bosque",SI,Lucas,Oliveira,DE634789,BRA,lucas.oliveira@example.com,+55 11 2520 5974,pt
+EL-5084,5,2026-12-02,2026-12-07,,,,NO,Thiago,Oliveira,KA137615,BRA,,,pt
+EL-5084,5,2026-12-02,2026-12-07,,,,NO,Ana Beatriz,Oliveira,MV148335,BRA,ana.oliveira@example.com,,pt
+EL-5294,16,2026-12-02,2026-12-05,Programa Aventura 3 noches,Pucón Travel,Interés en pesca con mosca,SI,Pedro,Silva,EU524132,BRA,pedro.silva@example.com,+55 11 4800 8253,pt
+EL-5294,16,2026-12-02,2026-12-05,,,,NO,Larissa,Silva,XR834241,BRA,larissa.silva@example.com,,pt
+EL-5294,16,2026-12-02,2026-12-05,,,,NO,Juliana,Silva,FR825540,BRA,,,pt
+EL-5380,20,2026-12-02,2026-12-05,All inclusive 3 noches,Scott Dunn,"Fotógrafos aficionados, interés en termas y bosque",SI,Charlotte,Wood,105979804,GBR,charlotte.wood@example.com,+44 7700 4228 7555,en
+EL-5380,20,2026-12-02,2026-12-05,,,,NO,Isla,Wood,298834722,GBR,isla.wood@example.com,,en
+EL-5106,6,2026-12-03,2026-12-06,All inclusive 3 noches,Directo,,SI,Emily,Thompson,129770579,USA,emily.thompson@example.com,+1 415 8713 6583,en
+EL-5106,6,2026-12-03,2026-12-06,,,,NO,David,Thompson,133702718,USA,,,en
+EL-5106,6,2026-12-03,2026-12-06,,,,NO,Hannah,Thompson,129991470,USA,,,en
+EL-5162,9,2026-12-03,2026-12-06,All inclusive 3 noches,Expedia,,SI,Francesca,Bianchi,HM9027105,ITA,francesca.bianchi@example.com,+39 3 8423 2118,en
+EL-5162,9,2026-12-03,2026-12-06,,,,NO,Francesca,Bianchi,PA5518300,ITA,,,en
+EL-5340,18,2026-12-03,2026-12-05,Programa Relax 2 noches,Directo,Primera vez en Chile,SI,Leon,Müller,C05925657,DEU,leon.muller@example.com,+49 151 8763 2323,de
+EL-5340,18,2026-12-03,2026-12-05,,,,NO,Jan,Müller,C41537418,DEU,,,de
+EL-5398,21,2026-12-03,2026-12-07,Escapada 4 noches,Turismo Andes Sur,,SI,Poppy,Jones,400879336,GBR,poppy.jones@example.com,+44 7700 3058 3413,en
+EL-5398,21,2026-12-03,2026-12-07,,,,NO,Poppy,Wright,874020843,GBR,,,en
+EL-5441,23,2026-12-03,2026-12-06,Programa Relax 3 noches,Turismo Andes Sur,,SI,Sarah,Johnson,933224382,USA,sarah.johnson@example.com,+1 415 2812 6880,en
+EL-5454,24,2026-12-03,2026-12-06,Programa Aventura 3 noches,Pucón Travel,Prefieren actividades suaves el primer día,SI,Ariana,Chávez Vargas,120319446,PER,ariana.vargas@example.com,+51 9 2863 1102,es
+EL-5454,24,2026-12-03,2026-12-06,,,,NO,Gonzalo,Chávez,531259787,PER,,,es
+EL-5008,1,2026-12-04,2026-12-08,Programa Aventura 4 noches,Cox & Kings,Interés en ascenso al volcán Villarrica,SI,Luca,Brunner,X8472671,CHE,luca.brunner@example.com,+41 79 5060 2979,de
+EL-5008,1,2026-12-04,2026-12-08,,,,NO,Beatriz,Santos,RA107981,BRA,,,pt
+EL-5027,2,2026-12-04,2026-12-10,Escapada 6 noches,Black Tomato,Llegan tarde (vuelo 21:30 a Temuco),SI,Fernanda,Cruz Mendoza,G28112658,MEX,fernanda.mendoza@example.com,+52 55 6085 1681,es
+EL-5245,13,2026-12-04,2026-12-07,Escapada 3 noches,Expedia,,SI,Isla,Wright,896649507,GBR,isla.wright@example.com,+44 7700 4355 6912,en
+EL-5048,3,2026-12-05,2026-12-09,Programa Relax 4 noches,Despegar,Interés en ascenso al volcán Villarrica,SI,Sota,Suzuki,KX7897133,JPN,sota.suzuki@example.com,+81 90 2291 6798,en
+EL-5273,15,2026-12-05,2026-12-08,Programa Relax 3 noches,Turismo Andes Sur,"Fotógrafos aficionados, interés en termas y bosque",SI,Valeria,Salazar,076134207,PER,valeria.salazar@example.com,+51 9 3783 4336,es
+EL-5273,15,2026-12-05,2026-12-08,,,,NO,Yuto,Sato,YN5572854,JPN,,,en
+EL-5273,15,2026-12-05,2026-12-08,,,,NO,Gonzalo,Salazar,776344881,PER,gonzalo.salazar@example.com,,es
+EL-5318,17,2026-12-05,2026-12-08,Escapada 3 noches,Turismo Andes Sur,,SI,Martina,Fernández Álvarez,SFT285723,ARG,martina.alvarez@example.com,+54 9 11 7651 7014,es
+EL-5318,17,2026-12-05,2026-12-08,,,,NO,Sofía,Fernández,WNA134045,ARG,,,es
+EL-5342,18,2026-12-05,2026-12-08,All inclusive 3 noches,Directo,Alergia a frutos secos,SI,Amelia,Walker,644726603,GBR,amelia.walker@example.com,+44 7700 1458 7231,en
+EL-5365,19,2026-12-05,2026-12-07,Programa Aventura 2 noches,Despegar,"Fotógrafos aficionados, interés en termas y bosque",SI,Agustín,Romero,DGU694134,ARG,agustin.romero@example.com,+54 9 11 5426 1676,es
+EL-5365,19,2026-12-05,2026-12-07,,,,NO,Facundo,Romero,AMB116598,ARG,,,es
+EL-5365,19,2026-12-05,2026-12-07,,,,NO,Agustina,Romero,ZMA259256,ARG,,,es
+EL-5421,22,2026-12-05,2026-12-08,All inclusive 3 noches,Abercrombie & Kent,,SI,Lucas,Santos,SR307357,BRA,lucas.santos@example.com,+55 11 8452 1792,pt
+EL-5421,22,2026-12-05,2026-12-08,,,,NO,Isidora,Rojas Morales,P633022087,CHL,isidora.morales@example.com,,es
+EL-5067,4,2026-12-06,2026-12-10,Programa Relax 4 noches,Black Tomato,,SI,Agustina,Gómez Romero,LFD980334,ARG,agustina.romero@example.com,+54 9 11 3782 8053,es
+EL-5067,4,2026-12-06,2026-12-10,,,,NO,Julieta,Álvarez Romero,DHN295863,ARG,,,es
+EL-5067,4,2026-12-06,2026-12-10,,,,NO,Robert,Davis,573284093,USA,robert.davis@example.com,,en
+EL-5201,11,2026-12-06,2026-12-11,All inclusive 5 noches,Explora Travel,Alergia a frutos secos,SI,Nicolás,Romero,ZSX204533,ARG,nicolas.romero@example.com,+54 9 11 3488 9964,es
+EL-5201,11,2026-12-06,2026-12-11,,,,NO,Agustina,Fernández Romero,KGG760012,ARG,agustina.romero@example.com,,es
+EL-5201,11,2026-12-06,2026-12-11,,,,NO,Santiago,Romero,ZNN612055,ARG,,,es
+EL-5443,23,2026-12-06,2026-12-11,All inclusive 5 noches,Black Tomato,Llegan tarde (vuelo 21:30 a Temuco),SI,Alessandra,Vargas,790666040,PER,alessandra.vargas@example.com,+51 9 5446 1007,es
+EL-5443,23,2026-12-06,2026-12-11,,,,NO,Valeria,Vargas,306281919,PER,,,es
+EL-5443,23,2026-12-06,2026-12-11,,,,NO,Santiago,López Pereyra,WTN478940,ARG,,,es
+EL-5087,5,2026-12-07,2026-12-10,All inclusive 3 noches,Directo,,SI,Larissa,Almeida,DN497533,BRA,larissa.almeida@example.com,+55 11 3487 5394,pt
+EL-5087,5,2026-12-07,2026-12-10,,,,NO,Agustín,Rodríguez,KUB853470,ARG,,,es
+EL-5182,10,2026-12-07,2026-12-09,Escapada 2 noches,Explora Travel,,SI,Javiera,González González,P491532168,CHL,javiera.gonzalez@example.com,+56 9 9134 3604,es
+EL-5182,10,2026-12-07,2026-12-09,,,,NO,Sebastián,González,P431736751,CHL,,,es
+EL-5297,16,2026-12-07,2026-12-09,All inclusive 2 noches,Black Tomato,"Fotógrafos aficionados, interés en termas y bosque",SI,Catalina,Sepúlveda Muñoz,P397415050,CHL,catalina.munoz@example.com,+56 9 6620 6851,es
+EL-5297,16,2026-12-07,2026-12-09,,,,NO,Antonia,Sepúlveda,P659014494,CHL,antonia.sepulveda@example.com,,es
+EL-5110,6,2026-12-08,2026-12-10,All inclusive 2 noches,Cox & Kings,,SI,Salomé,Ospina,LV734812,COL,salome.ospina@example.com,+57 3 9469 3784,es
+EL-5110,6,2026-12-08,2026-12-10,,,,NO,Alejandro,Ospina,YZ264366,COL,,,es
+EL-5126,7,2026-12-08,2026-12-11,Escapada 3 noches,Black Tomato,,SI,Pedro,Santos,AL683266,BRA,pedro.santos@example.com,+55 11 8821 6554,pt
+EL-5146,8,2026-12-08,2026-12-12,Programa Aventura 4 noches,Directo,Interés en pesca con mosca,SI,Abigail,Campbell,TP340561,CAN,abigail.campbell@example.com,+1 604 6030 4425,en
+EL-5146,8,2026-12-08,2026-12-12,,,,NO,Abigail,Campbell,VZ426698,CAN,abigail.campbell@example.com,,en
+EL-5221,12,2026-12-08,2026-12-11,Escapada 3 noches,Directo,Primera vez en Chile,SI,Camila,Díaz Silva,P613249656,CHL,camila.silva@example.com,+56 9 8936 6303,es
+EL-5221,12,2026-12-08,2026-12-11,,,,NO,Joaquín,Muñoz Soto,P643210772,CHL,,,es
+EL-5246,13,2026-12-08,2026-12-11,Escapada 3 noches,Expedia,,SI,Olivia,Taylor,800641735,USA,olivia.taylor@example.com,+1 415 8834 2425,en
+EL-5246,13,2026-12-08,2026-12-11,,,,NO,Ashley,Taylor,818812064,USA,,,en
+EL-5255,14,2026-12-08,2026-12-11,All inclusive 3 noches,Despegar,Uno de los huéspedes tiene lesión de rodilla,SI,Lucía,Fernández Álvarez,ZUM093423,ARG,lucia.alvarez@example.com,+54 9 11 2519 2396,es
+EL-5255,14,2026-12-08,2026-12-11,,,,NO,Sofía,Fernández,TRY359284,ARG,,,es
+EL-5255,14,2026-12-08,2026-12-11,,,,NO,Sofía,Fernández,ERY792627,ARG,,,es
+EL-5274,15,2026-12-08,2026-12-14,Programa Aventura 6 noches,Black Tomato,,SI,Martina,Romero,GFV430304,ARG,martina.romero@example.com,+54 9 11 7357 3794,es
+EL-5274,15,2026-12-08,2026-12-14,,,,NO,Carlos,Ramírez,G57207101,MEX,,,es
+EL-5345,18,2026-12-08,2026-12-14,All inclusive 6 noches,Explora Travel,,SI,Hannah,Thompson,275814783,USA,hannah.thompson@example.com,+1 415 2689 6409,en
+EL-5345,18,2026-12-08,2026-12-14,,,,NO,David,Miller,677695935,USA,,,en
+EL-5345,18,2026-12-08,2026-12-14,,,,NO,James,Thompson,161089587,USA,,,en
+EL-5381,20,2026-12-08,2026-12-11,Programa Relax 3 noches,Explora Travel,Primera vez en Chile,SI,Jules,Bernard,46FK01886,FRA,jules.bernard@example.com,+33 6 2923 4724,fr
+EL-5381,20,2026-12-08,2026-12-11,,,,NO,Camille,Bernard,67XZ21852,FRA,,,fr
+EL-5163,9,2026-12-09,2026-12-13,Programa Relax 4 noches,Directo,Vegana,SI,Salomé,Ospina Ospina,EN549089,COL,salome.ospina@example.com,+57 3 5404 6048,es
+EL-5163,9,2026-12-09,2026-12-13,,,,NO,Samuel,Ospina,GA590619,COL,,,es
+EL-5163,9,2026-12-09,2026-12-13,,,,NO,Samuel,Ospina,LH548344,COL,samuel.ospina@example.com,,es
+EL-5401,21,2026-12-09,2026-12-11,Escapada 2 noches,Directo,Prefieren actividades suaves el primer día,SI,Alessandro,Russo,KS1228070,ITA,alessandro.russo@example.com,+39 3 4916 6370,en
+EL-5401,21,2026-12-09,2026-12-11,,,,NO,Alessandro,Russo,VP8386404,ITA,,,en
+EL-5458,24,2026-12-09,2026-12-13,Escapada 4 noches,Directo,"Celiaquía, menú sin gluten",SI,Matías,Díaz,P982658660,CHL,matias.diaz@example.com,+56 9 1767 7166,es
+EL-5458,24,2026-12-09,2026-12-13,,,,NO,Javiera,Díaz,P499306457,CHL,,,es
+EL-5458,24,2026-12-09,2026-12-13,,,,NO,Joaquín,Sepúlveda Fuentes,P627321422,CHL,,,es
+EL-5010,1,2026-12-10,2026-12-14,Escapada 4 noches,Pucón Travel,Vegana,SI,David,Thompson,379298416,USA,david.thompson@example.com,+1 415 3217 6013,en
+EL-5049,3,2026-12-10,2026-12-12,All inclusive 2 noches,Despegar,,SI,George,Clarke,445607874,GBR,george.clarke@example.com,+44 7700 8998 3260,en
+EL-5090,5,2026-12-10,2026-12-13,Programa Relax 3 noches,Directo,Alergia a frutos secos,SI,Sarah,Williams,014613380,USA,sarah.williams@example.com,+1 415 1700 6863,en
+EL-5090,5,2026-12-10,2026-12-13,,,,NO,Hannah,Williams,514786589,USA,,,en
+EL-5322,17,2026-12-10,2026-12-13,Programa Relax 3 noches,Pucón Travel,Interés en ascenso al volcán Villarrica,SI,Joaquín,Sepúlveda Soto,P180034997,CHL,joaquin.soto@example.com,+56 9 3011 7372,es
+EL-5322,17,2026-12-10,2026-12-13,,,,NO,Camila,Silva,P151750757,CHL,,,es
+EL-5368,19,2026-12-10,2026-12-14,All inclusive 4 noches,Booking.com,"Aniversario de bodas, preparar detalle en la habitación",SI,Noah,Tremblay,DX055574,CAN,noah.tremblay@example.com,+1 604 6766 3949,en
+EL-5368,19,2026-12-10,2026-12-14,,,,NO,Noah,Tremblay,MN710421,CAN,,,en
+EL-5030,2,2026-12-11,2026-12-14,Programa Aventura 3 noches,Booking.com,,SI,David,Smith,976582802,USA,david.smith@example.com,+1 415 8772 9171,en
+EL-5030,2,2026-12-11,2026-12-14,,,,NO,Emily,Smith,805154382,USA,emily.smith@example.com,,en
+EL-5030,2,2026-12-11,2026-12-14,,,,NO,Emily,Smith,571164941,USA,,,en
+EL-5112,6,2026-12-11,2026-12-13,All inclusive 2 noches,Black Tomato,,SI,Alessandro,Romano,KE6283709,ITA,alessandro.romano@example.com,+39 3 8578 9781,en
+EL-5112,6,2026-12-11,2026-12-13,,,,NO,Giulia,Romano,UT9870415,ITA,giulia.romano@example.com,,en
+EL-5184,10,2026-12-11,2026-12-15,Programa Relax 4 noches,Directo,Solicitan traslado privado al aeropuerto,SI,Sofía,Fernández,EBY266279,ARG,sofia.fernandez@example.com,+54 9 11 5461 9946,es
+EL-5184,10,2026-12-11,2026-12-15,,,,NO,Martín,Fernández,PWS169731,ARG,,,es
+EL-5203,11,2026-12-11,2026-12-16,All inclusive 5 noches,Scott Dunn,Prefieren actividades suaves el primer día,SI,Abigail,Campbell,EP524913,CAN,abigail.campbell@example.com,+1 604 2603 7144,en
+EL-5203,11,2026-12-11,2026-12-16,,,,NO,Abigail,MacDonald,BG258832,CAN,,,en
+EL-5224,12,2026-12-11,2026-12-13,All inclusive 2 noches,Directo,,SI,Madison,Martin,HL297507,CAN,madison.martin@example.com,+1 604 8293 4208,en
+EL-5247,13,2026-12-11,2026-12-13,Programa Aventura 2 noches,Directo,,SI,Camille,Dubois,29HA92410,FRA,camille.dubois@example.com,+33 6 6075 1799,fr
+EL-5424,22,2026-12-11,2026-12-14,Programa Relax 3 noches,Directo,Alergia a frutos secos,SI,Oliver,Walker,562506511,GBR,oliver.walker@example.com,+44 7700 6678 3224,en
+EL-5052,3,2026-12-12,2026-12-15,Programa Relax 3 noches,Expedia,Luna de miel,SI,Juan Esteban,Cárdenas,YC775888,COL,juan.cardenas@example.com,+57 3 3508 6216,es
+EL-5052,3,2026-12-12,2026-12-15,,,,NO,Mariana,Restrepo Zapata,VD697978,COL,mariana.zapata@example.com,,es
+EL-5299,16,2026-12-12,2026-12-15,All inclusive 3 noches,Turismo Andes Sur,,SI,Leon,Schmidt,C96488285,DEU,leon.schmidt@example.com,+49 151 3990 6687,de
+EL-5405,21,2026-12-12,2026-12-16,All inclusive 4 noches,Directo,,SI,Ryan,MacDonald,AV498575,CAN,ryan.macdonald@example.com,+1 604 1318 9007,en
+EL-5405,21,2026-12-12,2026-12-16,,,,NO,Abigail,MacDonald,TD795532,CAN,,,en
+EL-5405,21,2026-12-12,2026-12-16,,,,NO,Liam,MacDonald,YC045755,CAN,,,en
+EL-5070,4,2026-12-13,2026-12-18,All inclusive 5 noches,Cox & Kings,Interés en pesca con mosca,SI,Poppy,Evans,884985568,GBR,poppy.evans@example.com,+44 7700 3864 9036,en
+EL-5070,4,2026-12-13,2026-12-18,,,,NO,Grace,Evans,538965013,GBR,,,en
+EL-5113,6,2026-12-13,2026-12-16,Programa Aventura 3 noches,Directo,"Celiaquía, menú sin gluten",SI,William,Clarke,378276082,GBR,william.clarke@example.com,+44 7700 7599 2789,en
+EL-5256,14,2026-12-13,2026-12-16,All inclusive 3 noches,Directo,Luna de miel,SI,Fernanda,Souza,WB817362,BRA,fernanda.souza@example.com,+55 11 3647 4216,pt
+EL-5256,14,2026-12-13,2026-12-16,,,,NO,Larissa,Souza,LJ860802,BRA,larissa.souza@example.com,,pt
+EL-5127,7,2026-12-14,2026-12-20,All inclusive 6 noches,Despegar,Solicitan traslado privado al aeropuerto,SI,Ana Beatriz,Souza,UT203962,BRA,ana.souza@example.com,+55 11 9480 9188,pt
+EL-5127,7,2026-12-14,2026-12-20,,,,NO,Pedro,Souza,VL397110,BRA,,,pt
+EL-5346,18,2026-12-14,2026-12-18,All inclusive 4 noches,Turismo Andes Sur,"Fotógrafos aficionados, interés en termas y bosque",SI,Catalina,Rojas Soto,P495414950,CHL,catalina.soto@example.com,+56 9 5178 4529,es
+EL-5383,20,2026-12-14,2026-12-18,Escapada 4 noches,Directo,Celebran cumpleaños durante la estadía,SI,Maximilian,Schneider,C04850914,DEU,maximilian.schneider@example.com,+49 151 5693 5744,de
+EL-5444,23,2026-12-14,2026-12-17,Escapada 3 noches,Cox & Kings,Vegetariano,SI,Jack,Harris,D0485144,AUS,jack.harris@example.com,+61 4 8674 5008,en
+EL-5444,23,2026-12-14,2026-12-17,,,,NO,Zoe,Harris,L8845457,AUS,,,en
+EL-5053,3,2026-12-15,2026-12-19,Programa Aventura 4 noches,Directo,,SI,Lukas,Becker,C98152473,DEU,lukas.becker@example.com,+49 151 8678 4973,de
+EL-5147,8,2026-12-15,2026-12-17,All inclusive 2 noches,Pucón Travel,,SI,Ashley,Anderson,388691804,USA,ashley.anderson@example.com,+1 415 9125 3382,en
+EL-5147,8,2026-12-15,2026-12-17,,,,NO,Andrew,Johnson,340695631,USA,,,en
+EL-5147,8,2026-12-15,2026-12-17,,,,NO,Andrew,Miller,461807567,USA,andrew.miller@example.com,,en
+EL-5167,9,2026-12-15,2026-12-19,Escapada 4 noches,Directo,Luna de miel,SI,Daniel,Johnson,703613873,USA,daniel.johnson@example.com,+1 415 4567 8755,en
+EL-5167,9,2026-12-15,2026-12-19,,,,NO,Hannah,Johnson,680578605,USA,,,en
+EL-5188,10,2026-12-15,2026-12-21,All inclusive 6 noches,Abercrombie & Kent,Solicitan traslado privado al aeropuerto,SI,Yuto,Watanabe,ZR4962245,JPN,yuto.watanabe@example.com,+81 90 6874 1586,en
+EL-5188,10,2026-12-15,2026-12-21,,,,NO,Aoi,Sato,UK8078269,JPN,,,en
+EL-5228,12,2026-12-15,2026-12-18,Programa Aventura 3 noches,Abercrombie & Kent,Primera vez en Chile,SI,Juliana,Souza,JZ103407,BRA,juliana.souza@example.com,+55 11 4893 5706,pt
+EL-5228,12,2026-12-15,2026-12-18,,,,NO,Gustavo,Souza,XA856903,BRA,,,pt
+EL-5248,13,2026-12-15,2026-12-20,Escapada 5 noches,Expedia,,SI,Emily,Anderson,467831845,USA,emily.anderson@example.com,+1 415 2598 8694,en
+EL-5248,13,2026-12-15,2026-12-20,,,,NO,James,Anderson,530254412,USA,,,en
+EL-5276,15,2026-12-15,2026-12-17,All inclusive 2 noches,Despegar,Prefieren actividades suaves el primer día,SI,Michael,Miller,536354926,USA,michael.miller@example.com,+1 415 3495 3346,en
+EL-5276,15,2026-12-15,2026-12-17,,,,NO,David,Miller,154771274,USA,,,en
+EL-5324,17,2026-12-15,2026-12-18,Programa Relax 3 noches,Turismo Andes Sur,,SI,Fleur,de Jong,YU6728204,NLD,fleur.jong@example.com,+31 6 8458 8106,en
+EL-5324,17,2026-12-15,2026-12-18,,,,NO,Fleur,de,ZA3997246,NLD,,,en
+EL-5426,22,2026-12-15,2026-12-19,Escapada 4 noches,Directo,"Fotógrafos aficionados, interés en termas y bosque",SI,Alessandra,Chávez Chávez,283532501,PER,alessandra.chavez@example.com,+51 9 6475 9853,es
+EL-5426,22,2026-12-15,2026-12-19,,,,NO,Alessandra,Vargas Chávez,255241895,PER,,,es
+EL-5033,2,2026-12-16,2026-12-21,All inclusive 5 noches,Directo,Alergia a frutos secos,SI,Rafael,Ribeiro,YH256885,BRA,rafael.ribeiro@example.com,+55 11 5319 3381,pt
+EL-5033,2,2026-12-16,2026-12-21,,,,NO,Chloé,Bernard,37HZ55696,FRA,,,fr
+EL-5033,2,2026-12-16,2026-12-21,,,,NO,Juliana,Ribeiro,YE645154,BRA,juliana.ribeiro@example.com,,pt
+EL-5092,5,2026-12-16,2026-12-21,Programa Aventura 5 noches,Booking.com,,SI,Sebastián,Morales,P568106709,CHL,sebastian.morales@example.com,+56 9 4496 8539,es
+EL-5092,5,2026-12-16,2026-12-21,,,,NO,Rodrigo,Morales,P151413633,CHL,,,es
+EL-5409,21,2026-12-16,2026-12-22,All inclusive 6 noches,Turismo Andes Sur,,SI,Valeria,Castillo Chávez,380991251,PER,valeria.chavez@example.com,+51 9 8874 3585,es
+EL-5461,24,2026-12-16,2026-12-19,All inclusive 3 noches,Black Tomato,,SI,Tomás,Pereyra Fernández,FHE965339,ARG,tomas.fernandez@example.com,+54 9 11 7095 6773,es
+EL-5012,1,2026-12-17,2026-12-21,All inclusive 4 noches,Expedia,,SI,Felix,Müller,C05500875,DEU,felix.muller@example.com,+49 151 3115 9682,de
+EL-5012,1,2026-12-17,2026-12-21,,,,NO,Felix,Fischer,C99229836,DEU,felix.fischer@example.com,,de
+EL-5012,1,2026-12-17,2026-12-21,,,,NO,Julieta,Fernández Fernández,GXF080737,ARG,,,es
+EL-5114,6,2026-12-17,2026-12-19,Programa Relax 2 noches,Directo,Interés en ascenso al volcán Villarrica,SI,Mariana,Ospina Zapata,ZV695343,COL,mariana.zapata@example.com,+57 3 9039 5843,es
+EL-5207,11,2026-12-17,2026-12-20,Programa Aventura 3 noches,Directo,,SI,Cristóbal,Fuentes Fuentes,P244214313,CHL,cristobal.fuentes@example.com,+56 9 7729 9351,es
+EL-5207,11,2026-12-17,2026-12-20,,,,NO,Francisca,Fuentes,P083579996,CHL,,,es
+EL-5207,11,2026-12-17,2026-12-20,,,,NO,Joaquín,Fuentes,P309552111,CHL,joaquin.fuentes@example.com,,es
+EL-5280,15,2026-12-17,2026-12-20,Escapada 3 noches,Cox & Kings,Interés en pesca con mosca,SI,Owen,Campbell,AT828325,CAN,owen.campbell@example.com,+1 604 9805 5135,en
+EL-5280,15,2026-12-17,2026-12-20,,,,NO,Emiliano,Vargas,G54914652,MEX,emiliano.vargas@example.com,,es
+EL-5280,15,2026-12-17,2026-12-20,,,,NO,Noah,Campbell,JH631847,CAN,,,en
+EL-5303,16,2026-12-17,2026-12-22,Programa Relax 5 noches,Cox & Kings,,SI,Emma,Tremblay,LX155760,CAN,emma.tremblay@example.com,+1 604 5431 8720,en
+EL-5303,16,2026-12-17,2026-12-22,,,,NO,Emma,Tremblay,YS751519,CAN,,,en
+EL-5369,19,2026-12-17,2026-12-20,Escapada 3 noches,Turismo Andes Sur,,SI,Jan,Schneider,C57760973,DEU,jan.schneider@example.com,+49 151 5272 6401,de
+EL-5369,19,2026-12-17,2026-12-20,,,,NO,Jan,Wagner,C16526860,DEU,jan.wagner@example.com,,de
+EL-5369,19,2026-12-17,2026-12-20,,,,NO,Lukas,Schneider,C24371441,DEU,,,de
+EL-5258,14,2026-12-18,2026-12-22,All inclusive 4 noches,Cox & Kings,,SI,Larissa,Oliveira,EL312014,BRA,larissa.oliveira@example.com,+55 11 9216 7142,pt
+EL-5258,14,2026-12-18,2026-12-22,,,,NO,Gabriel,Oliveira,FZ144565,BRA,gabriel.oliveira@example.com,,pt
+EL-5258,14,2026-12-18,2026-12-22,,,,NO,Thiago,Oliveira,TE328377,BRA,thiago.oliveira@example.com,,pt
+EL-5349,18,2026-12-18,2026-12-21,All inclusive 3 noches,Directo,Primera vez en Chile,SI,Pablo,Pérez,NZW757973,ESP,pablo.perez@example.com,+34 6 2831 2915,es
+EL-5386,20,2026-12-18,2026-12-21,Escapada 3 noches,Despegar,,SI,Juan Pablo,Rojas,P342426930,CHL,juan.rojas@example.com,+56 9 1319 4035,es
+EL-5326,17,2026-12-19,2026-12-24,Programa Aventura 5 noches,Abercrombie & Kent,,SI,Anna,Fischer,C72092264,DEU,anna.fischer@example.com,+49 151 9426 3162,de
+EL-5326,17,2026-12-19,2026-12-24,,,,NO,Lukas,Fischer,C70435568,DEU,lukas.fischer@example.com,,de
+EL-5446,23,2026-12-19,2026-12-24,Programa Aventura 5 noches,Directo,Alergia a frutos secos,SI,Daniela,Hernández,G87961420,MEX,daniela.hernandez@example.com,+52 55 4234 7560,es
+EL-5446,23,2026-12-19,2026-12-24,,,,NO,Regina,Flores Ramírez,G95212795,MEX,,,es
+EL-5128,7,2026-12-20,2026-12-22,All inclusive 2 noches,Directo,,SI,Lukas,Müller,C69298442,DEU,lukas.muller@example.com,+49 151 9461 3350,de
+EL-5148,8,2026-12-20,2026-12-24,All inclusive 4 noches,Directo,,SI,James,Thompson,525802579,USA,james.thompson@example.com,+1 415 9759 2041,en
+EL-5168,9,2026-12-20,2026-12-24,All inclusive 4 noches,Cox & Kings,Alergia a frutos secos,SI,Matilda,Harris,B7308090,AUS,matilda.harris@example.com,+61 4 3566 8313,en
+EL-5232,12,2026-12-20,2026-12-24,Escapada 4 noches,Cox & Kings,Solicitan traslado privado al aeropuerto,SI,Jules,Bernard,13BM16167,FRA,jules.bernard@example.com,+33 6 5676 3182,fr
+EL-5232,12,2026-12-20,2026-12-24,,,,NO,Léa,Bernard,65CR03369,FRA,,,fr
+EL-5232,12,2026-12-20,2026-12-24,,,,NO,Inès,Moreau,48EG76858,FRA,,,fr
+EL-5429,22,2026-12-20,2026-12-23,All inclusive 3 noches,Turismo Andes Sur,Vegana,SI,Valentina,Rojas Morales,P537940718,CHL,valentina.morales@example.com,+56 9 9282 9880,es
+EL-5429,22,2026-12-20,2026-12-23,,,,NO,Catalina,Contreras Soto,P853846349,CHL,,,es
+EL-5464,24,2026-12-20,2026-12-22,Programa Aventura 2 noches,Turismo Andes Sur,"Fotógrafos aficionados, interés en termas y bosque",SI,Emily,Anderson,203328868,USA,emily.anderson@example.com,+1 415 5016 7992,en
+EL-5464,24,2026-12-20,2026-12-22,,,,NO,Megan,Anderson,205951747,USA,,,en
+EL-5072,4,2026-12-21,2026-12-24,All inclusive 3 noches,Directo,,SI,Ashley,Johnson,795816354,USA,ashley.johnson@example.com,+1 415 3041 2418,en
+EL-5072,4,2026-12-21,2026-12-24,,,,NO,Sarah,Williams,761138759,USA,,,en
+EL-5095,5,2026-12-21,2026-12-23,Programa Relax 2 noches,Booking.com,,SI,Sara,Ospina,ZW424646,COL,sara.ospina@example.com,+57 3 8086 4292,es
+EL-5013,1,2026-12-22,2026-12-25,Programa Aventura 3 noches,Despegar,Interés en pesca con mosca,SI,Emily,Anderson,425247764,USA,emily.anderson@example.com,+1 415 7684 9930,en
+EL-5013,1,2026-12-22,2026-12-25,,,,NO,Emily,Anderson,884133017,USA,,,en
+EL-5056,3,2026-12-22,2026-12-25,Programa Relax 3 noches,Directo,Alergia a frutos secos,SI,Regina,Cruz Hernández,G97967807,MEX,regina.hernandez@example.com,+52 55 9689 3001,es
+EL-5056,3,2026-12-22,2026-12-25,,,,NO,Fernanda,Ramírez Mendoza,G54690598,MEX,,,es
+EL-5116,6,2026-12-22,2026-12-26,All inclusive 4 noches,Booking.com,,SI,Catalina,Silva Sepúlveda,P171124335,CHL,catalina.sepulveda@example.com,+56 9 2930 2378,es
+EL-5116,6,2026-12-22,2026-12-26,,,,NO,Isidora,Silva,P801543161,CHL,isidora.silva@example.com,,es
+EL-5116,6,2026-12-22,2026-12-26,,,,NO,Juan Pablo,Silva,P225021520,CHL,,,es
+EL-5132,7,2026-12-22,2026-12-26,Programa Aventura 4 noches,Scott Dunn,,SI,Ella,Harris,J6643231,AUS,ella.harris@example.com,+61 4 8196 3183,en
+EL-5132,7,2026-12-22,2026-12-26,,,,NO,Matilda,Harris,C4153447,AUS,,,en
+EL-5208,11,2026-12-22,2026-12-25,Programa Relax 3 noches,Turismo Andes Sur,,SI,Carmen,Torres,CFY116844,ESP,carmen.torres@example.com,+34 6 6705 5182,es
+EL-5249,13,2026-12-22,2026-12-24,Escapada 2 noches,Directo,,SI,Olivia,Smith,468790112,USA,olivia.smith@example.com,+1 415 7551 8772,en
+EL-5249,13,2026-12-22,2026-12-24,,,,NO,Hannah,Smith,897948640,USA,hannah.smith@example.com,,en
+EL-5284,15,2026-12-22,2026-12-28,All inclusive 6 noches,Directo,Luna de miel,SI,Jan,Fischer,C37711729,DEU,jan.fischer@example.com,+49 151 4673 3572,de
+EL-5284,15,2026-12-22,2026-12-28,,,,NO,Hannah,Becker,C49335455,DEU,,,de
+EL-5284,15,2026-12-22,2026-12-28,,,,NO,Beatriz,Santos,GR459260,BRA,,,pt
+EL-5353,18,2026-12-22,2026-12-25,Programa Relax 3 noches,Directo,Prefieren actividades suaves el primer día,SI,Isidora,Soto Fuentes,P491586915,CHL,isidora.fuentes@example.com,+56 9 2872 4069,es
+EL-5353,18,2026-12-22,2026-12-25,,,,NO,Camila,Silva Rojas,P247407180,CHL,camila.rojas@example.com,,es
+EL-5371,19,2026-12-22,2026-12-25,All inclusive 3 noches,Scott Dunn,Primera vez en Chile,SI,Emiliano,Cruz,G95122210,MEX,emiliano.cruz@example.com,+52 55 2526 2276,es
+EL-5371,19,2026-12-22,2026-12-25,,,,NO,William,Clarke,998057365,GBR,,,en
+EL-5371,19,2026-12-22,2026-12-25,,,,NO,Emiliano,Cruz,G47107250,MEX,,,es
+EL-5037,2,2026-12-23,2026-12-26,Programa Aventura 3 noches,Turismo Andes Sur,"Fotógrafos aficionados, interés en termas y bosque",SI,Catalina,Morales,P651788365,CHL,catalina.morales@example.com,+56 9 8912 6550,es
+EL-5037,2,2026-12-23,2026-12-26,,,,NO,Javiera,Morales,P048425996,CHL,javiera.morales@example.com,,es
+EL-5099,5,2026-12-23,2026-12-27,All inclusive 4 noches,Pucón Travel,,SI,Thiago,Santos,LU134217,BRA,thiago.santos@example.com,+55 11 5520 8608,pt
+EL-5099,5,2026-12-23,2026-12-27,,,,NO,Larissa,Santos,WP770441,BRA,,,pt
+EL-5261,14,2026-12-23,2026-12-29,Escapada 6 noches,Black Tomato,Llegan tarde (vuelo 21:30 a Temuco),SI,Robert,Brown,046523903,USA,robert.brown@example.com,+1 415 1206 9903,en
+EL-5387,20,2026-12-23,2026-12-28,Escapada 5 noches,Cox & Kings,Solicitan traslado privado al aeropuerto,SI,Leon,Fischer,C71772110,DEU,leon.fischer@example.com,+49 151 4799 4557,de
+EL-5387,20,2026-12-23,2026-12-28,,,,NO,Leon,Becker,C30193040,DEU,,,de
+EL-5410,21,2026-12-23,2026-12-27,Programa Relax 4 noches,Despegar,Solicitan traslado privado al aeropuerto,SI,Nicolás,Gómez Fernández,NDH207641,ARG,nicolas.fernandez@example.com,+54 9 11 4104 9658,es
+EL-5191,10,2026-12-24,2026-12-27,Programa Aventura 3 noches,Directo,,SI,Renzo,Chávez Vargas,865351904,PER,renzo.vargas@example.com,+51 9 1778 9652,es
+EL-5328,17,2026-12-24,2026-12-26,All inclusive 2 noches,Booking.com,,SI,Rodrigo,Contreras González,P828088642,CHL,rodrigo.gonzalez@example.com,+56 9 1952 8764,es
+EL-5328,17,2026-12-24,2026-12-26,,,,NO,Constanza,Contreras,P523180698,CHL,constanza.contreras@example.com,,es
+EL-5431,22,2026-12-24,2026-12-28,Programa Aventura 4 noches,Directo,,SI,William,Clarke,456338649,GBR,william.clarke@example.com,+44 7700 1028 7114,en
+EL-5431,22,2026-12-24,2026-12-28,,,,NO,Felipe,Fuentes Contreras,P107476929,CHL,,,es
+EL-5074,4,2026-12-25,2026-12-30,All inclusive 5 noches,Despegar,Celebran cumpleaños durante la estadía,SI,José Luis,Hernández,G61770775,MEX,jose.hernandez@example.com,+52 55 3320 6038,es
+EL-5074,4,2026-12-25,2026-12-30,,,,NO,Ana Beatriz,Oliveira,ZU836152,BRA,ana.oliveira@example.com,,pt
+EL-5211,11,2026-12-25,2026-12-29,All inclusive 4 noches,Scott Dunn,,SI,Jonas,Wagner,C94394911,DEU,jonas.wagner@example.com,+49 151 5652 2027,de
+EL-5211,11,2026-12-25,2026-12-29,,,,NO,Lea,Wagner,C78499204,DEU,,,de
+EL-5307,16,2026-12-25,2026-12-30,Escapada 5 noches,Explora Travel,,SI,Manon,Laurent,51YZ83508,FRA,manon.laurent@example.com,+33 6 3028 3089,fr
+EL-5307,16,2026-12-25,2026-12-30,,,,NO,Léa,Laurent,87HY35534,FRA,,,fr
+EL-5468,24,2026-12-25,2026-12-28,Programa Relax 3 noches,Directo,,SI,Sebastián,González Contreras,P324943090,CHL,sebastian.contreras@example.com,+56 9 3743 7373,es
+EL-5016,1,2026-12-26,2026-12-28,Escapada 2 noches,Abercrombie & Kent,,SI,Sebastián,Morales,P394948214,CHL,sebastian.morales@example.com,+56 9 3644 5273,es
+EL-5016,1,2026-12-26,2026-12-28,,,,NO,Catalina,Morales,P521854914,CHL,catalina.morales@example.com,,es
+EL-5058,3,2026-12-26,2026-12-28,All inclusive 2 noches,Directo,Prefieren actividades suaves el primer día,SI,Sofía,Rodríguez López,FTJ514203,ARG,sofia.lopez@example.com,+54 9 11 3758 2073,es
+EL-5058,3,2026-12-26,2026-12-28,,,,NO,Santiago,Gómez Fernández,MZR803704,ARG,santiago.fernandez@example.com,,es
+EL-5234,12,2026-12-26,2026-12-30,Programa Aventura 4 noches,Despegar,Vegana,SI,Léa,Bernard,72ZW61317,FRA,lea.bernard@example.com,+33 6 8960 2254,fr
+EL-5354,18,2026-12-26,2026-12-28,All inclusive 2 noches,Black Tomato,Uno de los huéspedes tiene lesión de rodilla,SI,Hugo,Lefebvre,61XN44715,FRA,hugo.lefebvre@example.com,+33 6 4070 4849,fr
+EL-5372,19,2026-12-26,2026-12-28,All inclusive 2 noches,Abercrombie & Kent,Celebran cumpleaños durante la estadía,SI,James,Williams,375406171,USA,james.williams@example.com,+1 415 1889 7302,en
+EL-5372,19,2026-12-26,2026-12-28,,,,NO,Hannah,Williams,700497459,USA,,,en
+EL-5447,23,2026-12-26,2026-12-28,Programa Aventura 2 noches,Directo,Vegetariano,SI,Salomé,Cárdenas Zapata,PU503889,COL,salome.zapata@example.com,+57 3 6711 6085,es
+EL-5041,2,2026-12-27,2026-12-29,Programa Aventura 2 noches,Directo,Celebran cumpleaños durante la estadía,SI,Valeria,Salazar Castillo,183801253,PER,valeria.castillo@example.com,+51 9 9411 4790,es
+EL-5041,2,2026-12-27,2026-12-29,,,,NO,Piero,Castillo Chávez,898210460,PER,,,es
+EL-5100,5,2026-12-27,2026-12-31,Programa Aventura 4 noches,Despegar,,SI,Marie,Schneider,C10823595,DEU,marie.schneider@example.com,+49 151 1124 1007,de
+EL-5100,5,2026-12-27,2026-12-31,,,,NO,Lukas,Wagner,C42947478,DEU,lukas.wagner@example.com,,de
+EL-5100,5,2026-12-27,2026-12-31,,,,NO,Hina,Suzuki,JJ6026195,JPN,,,en
+EL-5136,7,2026-12-27,2026-12-29,All inclusive 2 noches,Abercrombie & Kent,,SI,Isla,Clarke,668692271,GBR,isla.clarke@example.com,+44 7700 3965 1917,en
+EL-5136,7,2026-12-27,2026-12-29,,,,NO,George,Clarke,947150295,GBR,,,en
+EL-5152,8,2026-12-27,2026-12-31,Programa Aventura 4 noches,Expedia,Celebran cumpleaños durante la estadía,SI,Martín,Pereyra Romero,XML756605,ARG,martin.romero@example.com,+54 9 11 4079 2140,es
+EL-5152,8,2026-12-27,2026-12-31,,,,NO,Nicolás,Pereyra,YZY670887,ARG,,,es
+EL-5172,9,2026-12-27,2026-12-30,Programa Aventura 3 noches,Cox & Kings,,SI,Jessica,Anderson,804310417,USA,jessica.anderson@example.com,+1 415 7640 2459,en
+EL-5251,13,2026-12-27,2027-01-02,Programa Relax 6 noches,Booking.com,,SI,Catalina,Díaz Sepúlveda,P489919795,CHL,catalina.sepulveda@example.com,+56 9 1666 1352,es

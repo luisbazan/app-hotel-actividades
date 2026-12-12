@@ -15,22 +15,30 @@ class StayPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final lang = Localizations.localeOf(context).languageCode;
-    final stayId = getIt<GuestSessionHolder>().session?.stayId ?? '';
+    final session = getIt<GuestSessionHolder>().session;
+    final stayId = session?.stayId ?? '';
     final dayFmt = DateFormat('EEEE d MMMM', lang);
     final timeFmt = DateFormat.Hm();
 
     return SafeArea(
       child: StreamBuilder<Result<List<ScheduledActivity>>>(
-        stream: getIt<WatchItinerary>()(stayId),
+        stream: getIt<WatchItinerary>()(
+          stayId,
+          guestId: session?.guestId ?? '',
+        ),
         builder: (context, snapshot) {
           final items = snapshot.data?.valueOrNull ?? [];
+          final loading = !snapshot.hasData &&
+              snapshot.connectionState == ConnectionState.waiting;
           return ListView(
             padding: const EdgeInsets.all(VvSpacing.md),
             children: [
               Text(l10n.fullItinerary,
                   style: Theme.of(context).textTheme.displayMedium),
               const SizedBox(height: VvSpacing.lg),
-              if (items.isEmpty)
+              if (loading)
+                const VvSkeletonList(itemCount: 3)
+              else if (items.isEmpty)
                 Text(l10n.noActivities,
                     style: Theme.of(context).textTheme.bodyMedium)
               else

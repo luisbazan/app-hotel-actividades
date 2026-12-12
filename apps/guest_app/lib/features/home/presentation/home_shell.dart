@@ -65,11 +65,17 @@ class TodayPage extends StatelessWidget {
 
     return SafeArea(
       child: StreamBuilder<Result<List<ScheduledActivity>>>(
-        stream: itinerary(session?.stayId ?? ''),
+        stream: itinerary(
+          session?.stayId ?? '',
+          guestId: session?.guestId ?? '',
+        ),
         builder: (context, snapshot) {
           final activities = snapshot.data?.valueOrNull ?? [];
           final next = activities.isNotEmpty ? activities.first : null;
           final later = activities.length > 1 ? activities.last : null;
+          // Sin datos aún y stream esperando → skeleton, no pantalla vacía.
+          final loading = !snapshot.hasData &&
+              snapshot.connectionState == ConnectionState.waiting;
           return ListView(
             padding: const EdgeInsets.all(VvSpacing.md),
             children: [
@@ -87,6 +93,7 @@ class TodayPage extends StatelessWidget {
                 style: Theme.of(context).textTheme.displayMedium,
               ),
               const SizedBox(height: VvSpacing.lg),
+              if (loading) const VvSkeletonList(),
               if (next != null) _NextActivityCard(activity: next, lang: lang),
               const SizedBox(height: VvSpacing.md),
               Row(

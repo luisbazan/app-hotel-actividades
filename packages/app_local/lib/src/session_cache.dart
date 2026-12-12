@@ -22,6 +22,7 @@ class HiveSessionCache implements SessionCache {
       authToken: map['authToken'] as String,
       expiresAt: DateTime.parse(map['expiresAt'] as String),
       guestName: map['guestName'] as String? ?? '',
+      guestId: map['guestId'] as String? ?? '',
     );
   }
 
@@ -33,6 +34,7 @@ class HiveSessionCache implements SessionCache {
           'authToken': session.authToken,
           'expiresAt': session.expiresAt.toIso8601String(),
           'guestName': session.guestName,
+          'guestId': session.guestId,
         }),
       );
 

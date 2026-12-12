@@ -21,7 +21,18 @@ abstract final class VvColors {
   static const text = Color(0xFF23281F);
   static const textMuted = Color(0xFF6B6E5F);
   static const success = Color(0xFF2E7D4F);
+  static const successSoft = Color(0xFFE4F1E6);
   static const error = Color(0xFFB3402E);
+
+  /// Avisos informativos (azul) del mockup de recepción.
+  static const info = Color(0xFF2F64B5);
+  static const infoSoft = Color(0xFFE6EEFA);
+
+  /// Visor de cámara del escáner de pasaporte.
+  static const scanner = Color(0xFF151A15);
+
+  /// Bordes finos de campos y tarjetas.
+  static const border = Color(0xFFDCD6C8);
 }
 
 abstract final class VvRadii {

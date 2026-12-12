@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
@@ -15,6 +17,7 @@ import 'features/registration/presentation/registration_cubit.dart';
 import 'features/registration/presentation/registration_page.dart';
 import 'features/scan/presentation/scan_page.dart';
 import 'features/stay/presentation/stay_page.dart';
+import 'features/trail/presentation/trail_map_page.dart';
 import 'injection.dart';
 import 'l10n/app_localizations.dart';
 
@@ -26,31 +29,57 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await configureDependencies(useFakeBackend: _useFake);
 
-  // Restaura sesión persistida: válida → "Hoy"; vencida → registro (RF-H2/3).
+  // Restaura sesión persistida: válida → "Hoy"; vencida → registro con
+  // aviso de estadía culminada (RF-H2/3). La sesión expira al final del
+  // día de check-out de la estadía.
   final restored = await getIt<RestoreGuestSession>()();
   final session = restored.valueOrNull;
+  final stayEnded = switch (restored) {
+    Err(:final failure) => failure is TokenExpiredFailure,
+    _ => false,
+  };
   getIt<GuestSessionHolder>().session = session;
   if (session != null) {
     // Re-autentica con el custom token persistido.
     await getIt<AuthRepository>().signInGuest(session.authToken);
+    // Auto-sana el vínculo a la estadía si el uid anónimo cambió
+    // desde el canje original (sign-out, reinstalación) — sin esto
+    // todos los streams del huésped darían permission-denied.
+    unawaited(getIt<AuthRepository>().relinkGuest(
+        session.stayId,
+        guestId: session.guestId));
+    // Refresca el paquete local en segundo plano — cambios de
+    // itinerario/checkpoints llegan si hay señal; sin señal la app
+    // ya funciona con lo cacheado (RNF-6).
+    unawaited(getIt<SyncGuestData>()(session));
   }
 
-  runApp(GuestApp(startAtHome: session != null));
+  runApp(GuestApp(startAtHome: session != null, stayEnded: stayEnded));
 }
 
 class GuestApp extends StatelessWidget {
-  const GuestApp({super.key, required this.startAtHome});
+  const GuestApp(
+      {super.key, required this.startAtHome, this.stayEnded = false});
 
   final bool startAtHome;
+
+  /// La sesión expiró al terminar la estadía → aviso amigable en la
+  /// pantalla de registro (no un regreso mudo al inicio).
+  final bool stayEnded;
 
   @override
   Widget build(BuildContext context) {
     final router = GoRouter(
-      initialLocation: startAtHome ? '/today' : '/register',
+      initialLocation: startAtHome
+          ? '/today'
+          : stayEnded
+              ? '/register?ended=1'
+              : '/register',
       routes: [
         GoRoute(
           path: '/register',
-          builder: (_, _) => const RegistrationPage(),
+          builder: (_, state) => RegistrationPage(
+              stayEnded: state.uri.queryParameters['ended'] == '1'),
         ),
         GoRoute(
           path: '/register/scan',
@@ -59,9 +88,28 @@ class GuestApp extends StatelessWidget {
           ),
         ),
         GoRoute(
+          path: '/register/who',
+          builder: (_, state) => WhoAreYouPage(
+            cubit: state.extra! as RegistrationCubit,
+          ),
+        ),
+        GoRoute(
           path: '/activity',
           builder: (_, state) => ActivityDetailPage(
               scheduled: state.extra! as ScheduledActivity),
+          routes: [
+            GoRoute(
+              path: 'trail',
+              builder: (context, state) {
+                final s = state.extra! as ScheduledActivity;
+                return TrailMapPage(
+                  trail: s.activity.trail!,
+                  title: s.activity.name.of(
+                      Localizations.localeOf(context).languageCode),
+                );
+              },
+            ),
+          ],
         ),
         GoRoute(
           path: '/scan',
@@ -80,12 +128,25 @@ class GuestApp extends StatelessWidget {
         ShellRoute(
           builder: (_, _, child) => HomeShell(child: child),
           routes: [
-            GoRoute(path: '/today', builder: (_, _) => const TodayPage()),
-            GoRoute(path: '/stay', builder: (_, _) => const StayPage()),
+            // Tabs del bottom nav: cambio instantáneo, sin transición
+            // push — si no, la página entrante (sin fondo propio)
+            // deja ver la anterior "pegada" durante el slide.
             GoRoute(
-                path: '/impact', builder: (_, _) => const ImpactPage()),
+                path: '/today',
+                pageBuilder: (_, _) =>
+                    const NoTransitionPage(child: TodayPage())),
             GoRoute(
-                path: '/lodge', builder: (_, _) => const LodgePage()),
+                path: '/stay',
+                pageBuilder: (_, _) =>
+                    const NoTransitionPage(child: StayPage())),
+            GoRoute(
+                path: '/impact',
+                pageBuilder: (_, _) =>
+                    const NoTransitionPage(child: ImpactPage())),
+            GoRoute(
+                path: '/lodge',
+                pageBuilder: (_, _) =>
+                    const NoTransitionPage(child: LodgePage())),
           ],
         ),
       ],

@@ -1,7 +1,9 @@
+import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../injection.dart';
 import '../../../l10n/app_localizations.dart';
 
 /// "Lodge" — info del hotel + canal directo al equipo (spec 08).
@@ -60,8 +62,45 @@ class LodgePage extends StatelessWidget {
               enabled: false,
             ),
           ),
+          const SizedBox(height: VvSpacing.lg),
+          Center(
+            child: TextButton.icon(
+              icon: const Icon(Icons.logout,
+                  size: 18, color: VvColors.textMuted),
+              label: Text(l10n.signOut,
+                  style: const TextStyle(color: VvColors.textMuted)),
+              onPressed: () => _confirmSignOut(context),
+            ),
+          ),
         ],
       ),
     );
+  }
+
+  Future<void> _confirmSignOut(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.exitStayTitle),
+        content: Text(l10n.exitStayWarning),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.exitConfirm),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    // Cierra todo: sesión persistida, paquete local y auth — la app
+    // vuelve a pedir el código de registro (RF-H2).
+    await getIt<SignOutGuest>()();
+    getIt<GuestSessionHolder>().session = null;
+    if (context.mounted) context.go('/register');
   }
 }

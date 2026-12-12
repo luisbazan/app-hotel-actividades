@@ -259,3 +259,105 @@ class VvRatingRow extends StatelessWidget {
     );
   }
 }
+
+/// Bloque placeholder animado ("skeleton") — comunica "cargando" sin
+/// dejar la pantalla en blanco mientras llegan los datos (RNF-6).
+class VvSkeleton extends StatefulWidget {
+  const VvSkeleton({
+    super.key,
+    this.width,
+    this.height = 16,
+    this.radius = VvRadii.chip,
+  });
+
+  final double? width;
+  final double height;
+  final double radius;
+
+  @override
+  State<VvSkeleton> createState() => _VvSkeletonState();
+}
+
+class _VvSkeletonState extends State<VvSkeleton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1200),
+  )..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+        animation: _controller,
+        builder: (context, _) => Container(
+          width: widget.width,
+          height: widget.height,
+          decoration: BoxDecoration(
+            color: VvColors.surfaceMuted.withValues(
+                alpha: 0.5 + 0.5 * _controller.value),
+            borderRadius: BorderRadius.circular(widget.radius),
+          ),
+        ),
+      );
+}
+
+/// Skeleton con forma de tarjeta de actividad (imagen + líneas de texto).
+class VvSkeletonCard extends StatelessWidget {
+  const VvSkeletonCard({super.key});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.all(VvSpacing.md),
+        decoration: BoxDecoration(
+          color: VvColors.surface,
+          borderRadius: BorderRadius.circular(VvRadii.card),
+        ),
+        child: const Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            VvSkeleton(height: 90, radius: VvRadii.card),
+            SizedBox(height: VvSpacing.sm),
+            VvSkeleton(width: 140, height: 18),
+            SizedBox(height: VvSpacing.xs),
+            VvSkeleton(width: 90, height: 12),
+          ],
+        ),
+      );
+}
+
+/// Lista de tarjetas skeleton — estado "cargando" de itinerario/agenda.
+class VvSkeletonList extends StatelessWidget {
+  const VvSkeletonList({super.key, this.itemCount = 2});
+
+  final int itemCount;
+
+  @override
+  Widget build(BuildContext context) => Column(
+        children: [
+          for (var i = 0; i < itemCount; i++) ...[
+            if (i > 0) const SizedBox(height: VvSpacing.md),
+            const VvSkeletonCard(),
+          ],
+        ],
+      );
+}
+
+/// Logo &BEYOND del login staff.
+class BrandMark extends StatelessWidget {
+  const BrandMark({super.key, this.height = 60});
+
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => Image.asset(
+    'assets/andbeyond-logo.png',
+    package: 'design_system',
+    height: height,
+    semanticLabel: '&BEYOND',
+  );
+}

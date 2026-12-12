@@ -85,7 +85,15 @@ class _ScanResultSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final lang = Localizations.localeOf(context).languageCode;
-    final label = scan.checkpoint?.label.of(lang) ?? scan.checkpointCode;
+    // QR de asistencia del guía (ACT-…-IN/OUT): mensaje propio;
+    // cualquier otro código muestra el label del checkpoint o el
+    // código crudo si aún no se resolvió.
+    final label = scan.checkpoint?.label.of(lang) ??
+        (ActivityScanCode.isActivityScan(scan.checkpointCode)
+            ? (ActivityScanCode.isStart(scan.checkpointCode)
+                ? l10n.activityStartRegistered
+                : l10n.activityReturnRegistered)
+            : scan.checkpointCode);
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.all(VvSpacing.lg),

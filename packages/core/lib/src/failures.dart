@@ -50,6 +50,11 @@ final class SyncConflictFailure extends Failure {
   const SyncConflictFailure([super.message]);
 }
 
+/// Otro guía tomó la ficha primero; [message] es su nombre.
+final class HandoffTakenFailure extends Failure {
+  const HandoffTakenFailure([super.message]);
+}
+
 final class UnexpectedFailure extends Failure {
   const UnexpectedFailure([super.message]);
 }

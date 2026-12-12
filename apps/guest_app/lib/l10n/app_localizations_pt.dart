@@ -31,6 +31,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get scanCodeHint => 'Aponte para o código mostrado na recepção.';
 
   @override
+  String get enterCodeManually => 'Inserir código manualmente';
+
+  @override
+  String get codeFieldHint => 'Cole aqui o código da recepção';
+
+  @override
+  String get confirmButton => 'Confirmar';
+
+  @override
   String get requiresConnection => 'O registro precisa de conexão.';
 
   @override
@@ -147,6 +156,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get checkpointScanned => 'Checkpoint registrado';
 
   @override
+  String get activityStartRegistered =>
+      'Início da atividade registrado — bom trekking!';
+
+  @override
+  String get activityReturnRegistered =>
+      'Retorno registrado — bem-vindo de volta';
+
+  @override
   String get syncedLabel => 'Sincronizado';
 
   @override
@@ -216,4 +233,52 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get lodgeInfo => 'Sua base durante a estadia';
+
+  @override
+  String get signOut => 'Terminar sessão';
+
+  @override
+  String get exitStayTitle => 'Sair da sua estadia?';
+
+  @override
+  String get exitStayWarning =>
+      'Se sair agora, não poderá ver as suas atividades nem o itinerário. O seu código de registo é de uso único: para voltar a entrar terá de pedir um novo na receção.';
+
+  @override
+  String get exitConfirm => 'Sim, sair';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get stayEndedTitle => 'A sua estadia terminou';
+
+  @override
+  String get stayEndedBody =>
+      'Obrigado por nos visitar — esperamos que tenha desfrutado da experiência. Se precisar de algo, dirija-se à receção.';
+
+  @override
+  String get viewTrail => 'Ver percurso';
+
+  @override
+  String get trailGpsOn => 'A sua posição GPS está ativa — funciona sem sinal';
+
+  @override
+  String get trailGpsSearching => 'Procurando sinal GPS…';
+
+  @override
+  String get trailGpsOff => 'GPS indisponível — o percurso é mostrado igual';
+
+  @override
+  String get trailCenterGps => 'Centrar na minha posição';
+
+  @override
+  String get whoAreYouTitle => 'Quem é você?';
+
+  @override
+  String get whoAreYouBody => 'Escolha seu nome para ver seu próprio plano.';
+
+  @override
+  String get whoAreYouError =>
+      'Não foi possível salvar. Verifique sua conexão e tente novamente.';
 }

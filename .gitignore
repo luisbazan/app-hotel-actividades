@@ -1,4 +1,4 @@
-# Flutter/Dart
+# Flutter / Dart
 .dart_tool/
 .packages
 build/
@@ -10,12 +10,41 @@ pubspec.lock
 .vscode/
 .DS_Store
 
-# Firebase (secretos/configs locales)
+# Dart / Flutter generated output
+coverage/
+*.log
+*.tmp
+
+# Android
+**/android/.gradle/
+**/android/local.properties
+**/android/key.properties
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/android/**/GeneratedPluginRegistrant.java
+
+# iOS / macOS
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/ephemeral/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/macos/Pods/
+**/macos/.symlinks/
+**/macos/Flutter/ephemeral/
+*.xcscmblueprint
+*.xcuserstate
+xcuserdata/
+DerivedData/
+
+# Firebase / secrets
 **/google-services.json
 **/GoogleService-Info.plist
 **/firebase_options.dart
 .firebase/
 firestore-debug.log
+firebase-debug.log
 
 # Melos
 .melos_tool/
@@ -24,3 +53,9 @@ firestore-debug.log
 node_modules/
 functions/lib/
 functions/package-lock.json
+
+# Python / tools
+__pycache__/
+*.py[cod]
+.venv/
+venv/

@@ -15,8 +15,13 @@ preferredLanguage: 'es' | 'en' | 'pt'
 ```
 id, hotelId, reservationCode, roomNumber?, guest: Guest,
 checkIn, checkOut, status: pending|checkedIn|checkedOut,
-profile: GuestProfile
+profile: GuestProfile                     # ficha común del grupo («Todos»)
+guestProfiles: Map<guestId, GuestProfile> # fichas personalizadas
+linkedGuestIds: Set<guestId>              # quién ya usa la app
 ```
+`profileFor(guestId) = guestProfiles[guestId] ?? profile`. Las reservas
+previas solo tienen `profile`, que sigue aplicando a todos. `guestId`:
+titular = id de la estadía; acompañantes = `<stayId>-<n>` (n = 2…N).
 
 ### GuestProfile (recepción + médico)
 ```
@@ -32,9 +37,11 @@ updatedAt, updatedBy
 ### LinkToken (QR de registro generado por recepción)
 ```
 token: String                 # opaco, viaja en el QR que muestra staff
-stayId, issuedBy, issuedAt, expiresAt,
+stayId, guestId, issuedBy, issuedAt, expiresAt,
 consumedAt?, revoked
 ```
+Un token por huésped (`guestId`); al canjearlo la `GuestSession` guarda
+`guestId` y la app filtra el itinerario por participante.
 
 ### Guide
 ```
@@ -120,12 +127,14 @@ hotels/{hotelId}
 stays/{stayId}
   hotelId, reservationCode, roomNumber, checkIn, checkOut, status
   guest { fullName, documentId, email, phone, preferredLanguage }
-  linkedGuests { <uidAnonimo>: true }    # vínculo huésped↔estadía (MVP)
+  linkedGuests { <uidAnonimo>: <guestId> | true }  # true = QR previo al QR por persona
   profile { allergies[], foodRestrictions[], preferences[],
             emergencyContact{}, medicalNotes, notes, updatedAt, updatedBy }
+  guestProfiles { <guestId>: { …mismos campos que profile } }
   activities/{scheduledActivityId}          # subcolección
     activityId, guideId, groupId, scheduledStart, scheduledEnd,
-    meetingPoint, status, changeNotice{}
+    meetingPoint, status, changeNotice{},
+    participantIds[]                        # vacío = todo el grupo
     stages/{stageId}                        # o array embebido
   scans/{scanId}                            # checkpoints del huésped
   messages/{messageId}                      # canal directo
@@ -133,7 +142,7 @@ stays/{stayId}
   donations/{donationId}
 
 linkTokens/{token}                 # doc id = token del QR de registro
-  stayId, issuedBy, issuedAt, expiresAt, consumedAt, consumedBy, revoked
+  stayId, guestId, issuedBy, issuedAt, expiresAt, consumedAt, consumedBy, revoked
 
 groups/{groupId}                   # grupo guía–huéspedes del trek
   scheduledActivityId, guideId, guestStayIds[], status
@@ -147,7 +156,7 @@ Notas:
 - **MVP sin Functions**: el canje del QR lo hace el cliente validado por
   rules — `get` solo si vigente/no consumido/no revocado; update solo
   `consumedAt + consumedBy = uid anónimo`; luego escribe
-  `stay.linkedGuests[uid]=true` (su único update permitido). `list` en
+  `stay.linkedGuests[uid]=<guestId del token>` (su único update permitido). `list` en
   `linkTokens` está denegado (anti-enumeración; token de 192 bits).
 - `stages` puede embeberse (4-6 etapas típicas) — decidir en
   implementación; el contrato de dominio no cambia.
@@ -172,3 +181,10 @@ Notas:
 En fase 2 (Functions) el canje vuelve a ser server-side: `redeemLinkToken`
 valida y emite custom token ligado al `stayId` — el dominio y las vistas
 no cambian, solo el adaptador.
+
+## Cambios Tramo 0 · Check-in del staff
+
+- `Guest.nationality` (ISO 3166 alfa-3, de la MRZ).
+- `Stay`: `companions: Guest[]` (huéspedes 2…N de la reserva), `program`, `agency`, `agencyNotes`, `waiverSignedAt` (firma del documento de responsabilidad), `checkedInAt`.
+- `GuestProfile`: `physicalRestrictions`, `medicalRestrictions`, `foodRestrictionsOther`, `fitnessLevel` (`active|medium|beginner`), `outdoorExperience` (`professional|medium|beginner`), `interests: GuestInterest[]`. `foodRestrictions` guarda claves de `FoodRestriction` (`vegetarian, vegan, glutenFree, lactoseFree, allergies, noAlcohol, other`).
+- Reglas: `stays/{id}/activities` lo escriben `reception`, `guide`, `coordinator`, `admin`; `linkTokens` lo crea también `guide`.

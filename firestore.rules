@@ -4,8 +4,9 @@ service cloud.firestore {
 
     // ══ MVP sin Cloud Functions (plan Spark) ════════════════════
     // - Huésped: auth anónima; el vínculo a su estadía es
-    //   stays/{id}.linkedGuests[uid]=true (solo puede agregarse a sí
-    //   mismo, y solo tras consumir un linkToken válido).
+    //   stays/{id}.linkedGuests[uid]=<guestId> (o true en QRs previos al
+    //   QR por persona); solo puede agregarse a sí mismo, tras consumir
+    //   un linkToken válido.
     // - Staff: rol leído del doc staff/{uid} vía get() en rules.
     // - linkTokens nunca es "list" (anti-enumeración); get solo si el
     //   token sigue vigente o el lector es staff.
@@ -54,10 +55,9 @@ service cloud.firestore {
 
     // ── Catálogo del hotel ─────────────────────────────────────
     match /hotels/{hotelId} {
-      match /activities/{id} {
+      match /activities/{id} { // catálogo: solo administración
         allow read: if signedIn();
-        allow write: if sameHotel(hotelId)
-            && hasRole(['coordinator', 'admin']);
+        allow write: if sameHotel(hotelId) && hasRole(['admin']);
       }
       match /checkpoints/{id} {
         allow read: if signedIn();
@@ -80,13 +80,13 @@ service cloud.firestore {
       // consumido — conoce el id porque lo escaneó (192 bits aleatorios).
       allow get: if isStaff()
           || (signedIn()
-              && resource.data.revoked == false
-              && resource.data.consumedAt == null
+              && resource.data.get('revoked', false) == false
+              && resource.data.get('consumedAt', null) == null
               && resource.data.expiresAt > request.time);
       allow list: if false; // anti-enumeración
 
-      // Recepción crea; expiración máx 48 h.
-      allow create: if hasRole(['reception', 'coordinator', 'admin'])
+      // Recepción/guía crean al cerrar el check-in; expiración máx 48 h.
+      allow create: if hasRole(['reception', 'guide', 'coordinator', 'admin'])
           && request.resource.data.issuedBy == request.auth.uid
           && request.resource.data.revoked == false
           && request.resource.data.consumedAt == null
@@ -97,8 +97,8 @@ service cloud.firestore {
       // b) staff revoca
       allow update: if
           (signedIn() && !isStaff()
-              && resource.data.revoked == false
-              && resource.data.consumedAt == null
+              && resource.data.get('revoked', false) == false
+              && resource.data.get('consumedAt', null) == null
               && resource.data.expiresAt > request.time
               && request.resource.data.diff(resource.data).affectedKeys()
                   .hasOnly(['consumedAt', 'consumedBy'])
@@ -119,21 +119,25 @@ service cloud.firestore {
       allow delete: if false;
 
       // Staff edita libre; el huésped SOLO puede agregar su propio uid
-      // a linkedGuests (vínculo tras canjear el QR).
+      // a linkedGuests (vínculo tras canjear el QR) con el id del
+      // huésped de la reserva que eligió recepción al generar su QR.
       allow update: if sameHotel(resource.data.hotelId)
           || (signedIn() && !isStaff()
               && request.resource.data.diff(resource.data).affectedKeys()
                   .hasOnly(['linkedGuests'])
               && request.resource.data.linkedGuests
-                  .diff(resource.data.linkedGuests).affectedKeys()
+                  .diff(resource.data.get('linkedGuests', {})).affectedKeys()
                   .hasOnly([request.auth.uid])
-              && request.resource.data.linkedGuests[request.auth.uid] == true);
+              && (request.resource.data.linkedGuests[request.auth.uid] == true
+                  || request.resource.data.linkedGuests[request.auth.uid] is string));
 
       match /activities/{id} {
         allow get: if isGuestOf(stayId) || isStaff();
         allow list: if isGuestOf(stayId) || isStaff();
+        // Tramo 0: recepción y guía arman el plan por día en el
+        // check-in (Activity Planning 3 de 3).
         allow write: if sameHotel(stayHotel(stayId))
-            && hasRole(['coordinator', 'admin']);
+            && hasRole(['reception', 'guide', 'coordinator', 'admin']);
       }
       match /scans/{id} {
         allow create: if isGuestOf(stayId)

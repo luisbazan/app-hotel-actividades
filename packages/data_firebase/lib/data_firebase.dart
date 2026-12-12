@@ -28,6 +28,7 @@ final class FirebaseBindings {
     required this.stays,
     required this.itinerary,
     required this.catalog,
+    required this.guides,
     required this.checkpoints,
     required this.messaging,
     required this.feedback,
@@ -43,6 +44,7 @@ final class FirebaseBindings {
   final FirestoreStayDataSource stays;
   final FirestoreItineraryDataSource itinerary;
   final FirestoreActivityDataSource catalog;
+  final FirestoreGuideDataSource guides;
   final FirestoreCheckpointDataSource checkpoints;
   final FirestoreMessagingDataSource messaging;
   final FirestoreFeedbackDataSource feedback;
@@ -93,6 +95,7 @@ Future<FirebaseBindings> initDataFirebase({
     stays: stays,
     itinerary: FirestoreItineraryDataSource(db),
     catalog: FirestoreActivityDataSource(db),
+    guides: FirestoreGuideDataSource(db),
     checkpoints: checkpoints,
     messaging: messaging,
     feedback: FirestoreFeedbackDataSource(db),

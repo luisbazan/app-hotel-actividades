@@ -1,9 +1,11 @@
-import 'dart:convert';
 import 'dart:math';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:core/core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
+
+import 'models.dart';
 
 /// Auth sin Cloud Functions (plan Spark):
 /// - Staff: email/password; rol leído del doc `staff/{uid}`.
@@ -14,24 +16,10 @@ class FirebaseAuthDataSource implements AuthRepository {
   final FirebaseAuth _auth;
   final FirebaseFirestore _db;
 
-  StaffRole _roleFromString(Object? v) => switch (v) {
-        'coordinator' => StaffRole.coordinator,
-        'guide' => StaffRole.guide,
-        'admin' => StaffRole.admin,
-        _ => StaffRole.reception,
-      };
-
   Future<StaffUser?> _loadStaffDoc(String uid) async {
     final doc = await _db.collection('staff').doc(uid).get();
     if (!doc.exists) return null;
-    final m = doc.data()!;
-    return StaffUser(
-      uid: uid,
-      email: m['email'] as String? ?? '',
-      displayName: m['displayName'] as String? ?? '',
-      hotelId: m['hotelId'] as String? ?? '',
-      role: _roleFromString(m['role']),
-    );
+    return staffFromMap(doc.data()!, uid);
   }
 
   @override
@@ -73,6 +61,20 @@ class FirebaseAuthDataSource implements AuthRepository {
   }
 
   @override
+  Future<Result<void>> relinkGuest(String stayId, {String guestId = ''}) async {
+    try {
+      final uid = _auth.currentUser?.uid;
+      if (uid == null) return const Ok(null);
+      await _db.collection('stays').doc(stayId).update({
+        'linkedGuests.$uid': guestId.isEmpty ? true : guestId,
+      });
+      return const Ok(null);
+    } catch (e) {
+      return Err(UnexpectedFailure(e.toString()));
+    }
+  }
+
+  @override
   Future<Result<StaffUser?>> currentStaff() async {
     final user = _auth.currentUser;
     if (user == null || user.isAnonymous) return const Ok(null);
@@ -80,6 +82,85 @@ class FirebaseAuthDataSource implements AuthRepository {
       return Ok(await _loadStaffDoc(user.uid));
     } catch (e) {
       return Err(UnexpectedFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Result<void>> resetStaffPassword(String email) async {
+    try {
+      await _auth.sendPasswordResetEmail(email: email);
+      return const Ok(null);
+    } on FirebaseAuthException catch (e) {
+      return Err(switch (e.code) {
+        'user-not-found' =>
+          const NotFoundFailure('Ese correo no tiene cuenta'),
+        'invalid-email' => const ValidationFailure('Correo inválido'),
+        _ => UnexpectedFailure(e.message),
+      });
+    } catch (e) {
+      return Err(UnexpectedFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Result<StaffUser>> createStaffAccount({
+    required String email,
+    required String password,
+    required String displayName,
+    required String hotelId,
+    required StaffRole role,
+    String? guideId,
+  }) async {
+    // createUserWithEmailAndPassword en la app default cambiaría la
+    // sesión activa del admin → se crea en una instancia aislada de
+    // FirebaseApp y se descarta. El doc staff/{uid} se escribe con
+    // la sesión del admin (rules: staff write = admin).
+    FirebaseApp? secondary;
+    try {
+      secondary = await Firebase.initializeApp(
+        name: 'staff-create-${DateTime.now().millisecondsSinceEpoch}',
+        options: Firebase.app().options,
+      );
+      final cred = await FirebaseAuth.instanceFor(app: secondary)
+          .createUserWithEmailAndPassword(
+              email: email, password: password);
+      final uid = cred.user!.uid;
+      await _db.collection('staff').doc(uid).set({
+        'email': email,
+        'displayName': displayName,
+        'hotelId': hotelId,
+        'role': role.name,
+        'guideId': guideId,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+      return Ok(StaffUser(
+        uid: uid,
+        email: email,
+        displayName: displayName,
+        hotelId: hotelId,
+        role: role,
+        guideId: guideId,
+      ));
+    } on FirebaseAuthException catch (e) {
+      return Err(switch (e.code) {
+        'email-already-in-use' =>
+          const ValidationFailure('Ese correo ya tiene una cuenta'),
+        'invalid-email' =>
+          const ValidationFailure('Correo inválido'),
+        'weak-password' => const ValidationFailure(
+            'Contraseña débil — mínimo 6 caracteres'),
+        _ => UnexpectedFailure(e.message),
+      });
+    } on FirebaseException catch (e) {
+      return Err(switch (e.code) {
+        'permission-denied' => const UnauthorizedFailure(
+            'Solo administración puede crear cuentas'),
+        _ => UnexpectedFailure(e.message),
+      });
+    } catch (e) {
+      return Err(UnexpectedFailure(e.toString()));
+    } finally {
+      await secondary?.delete();
     }
   }
 
@@ -100,20 +181,45 @@ class FirestoreLinkTokenDataSource implements LinkTokenRepository {
 
   static const _ttl = Duration(hours: 24);
 
-  static String _randomToken() {
+  /// Alfabeto sin ambiguos para dictado/tecleo manual (sin 0, O, 1, I, L).
+  static const _codeAlphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+
+  /// Código corto tipo `VIR-9K2MXQ`: prefijo del hotel + 6 chars
+  /// aleatorios (~32⁶ ≈ 1×10⁹ combinaciones). El QR codifica el mismo
+  /// código — el texto sirve para entrada manual (RF-S4).
+  String _shortCode(String hotelId) {
+    final prefix = hotelId
+        .toUpperCase()
+        .replaceAll(RegExp('[^A-Z0-9]'), '');
     final rnd = Random.secure();
-    final bytes = List<int>.generate(24, (_) => rnd.nextInt(256));
-    return base64Url.encode(bytes).replaceAll('=', '');
+    final suffix = List.generate(
+        6, (_) => _codeAlphabet[rnd.nextInt(_codeAlphabet.length)]).join();
+    return '${prefix.substring(0, prefix.length.clamp(0, 3))}-$suffix';
   }
 
   @override
   Future<Result<LinkToken>> generateToken(
-      String stayId, String issuedBy) async {
+    String stayId,
+    String issuedBy, {
+    String guestId = '',
+    bool room = false,
+  }) async {
     try {
-      final token = _randomToken();
+      final stay = await _db.collection('stays').doc(stayId).get();
+      final hotelId = stay.data()?['hotelId'] as String? ?? 'VVR';
+      // Reintenta si el código corto ya existe (colisión improbable).
+      String token = _shortCode(hotelId);
+      for (var i = 0;
+          i < 5 &&
+              (await _db.collection('linkTokens').doc(token).get()).exists;
+          i++) {
+        token = _shortCode(hotelId);
+      }
       final expiresAt = DateTime.now().add(_ttl);
       await _db.collection('linkTokens').doc(token).set({
         'stayId': stayId,
+        'guestId': guestId,
+        if (room) 'kind': 'room',
         'issuedBy': issuedBy,
         'issuedAt': FieldValue.serverTimestamp(),
         'expiresAt': Timestamp.fromDate(expiresAt),
@@ -124,6 +230,8 @@ class FirestoreLinkTokenDataSource implements LinkTokenRepository {
       return Ok(LinkToken(
         token: token,
         stayId: stayId,
+        guestId: guestId,
+        room: room,
         issuedBy: issuedBy,
         issuedAt: DateTime.now(),
         expiresAt: expiresAt,
@@ -141,6 +249,13 @@ class FirestoreLinkTokenDataSource implements LinkTokenRepository {
   @override
   Future<Result<GuestSession>> redeemToken(String token) async {
     try {
+      // Primero la sesión anónima: las rules exigen signedIn() incluso
+      // para leer el token. Sin esto un dispositivo nuevo nunca canjea.
+      if (_auth.currentUser == null) {
+        await _auth.signInAnonymously();
+      }
+      final uid = _auth.currentUser!.uid;
+
       final doc = await _db.collection('linkTokens').doc(token).get();
       if (!doc.exists) return const Err(InvalidTokenFailure());
       final data = doc.data()!;
@@ -153,31 +268,43 @@ class FirestoreLinkTokenDataSource implements LinkTokenRepository {
         return const Err(TokenExpiredFailure());
       }
       final stayId = data['stayId'] as String;
-
-      // Sesión anónima → consume el token con su uid → se vincula a la
-      // estadía. Las rules garantizan que solo escriba su propio uid.
-      final cred = await _auth.signInAnonymously();
-      final uid = cred.user!.uid;
-      await doc.reference.update({
-        'consumedAt': FieldValue.serverTimestamp(),
-        'consumedBy': uid,
-      });
+      final guestId = data['guestId'] as String? ?? '';
+      // El QR de habitación sirve para todo el grupo: no se consume.
+      final room = data['kind'] == 'room';
+      if (!room) {
+        await doc.reference.update({
+          'consumedAt': FieldValue.serverTimestamp(),
+          'consumedBy': uid,
+        });
+      }
+      // uid → huésped: recepción ve quién de la reserva usa la app.
       await _db
           .collection('stays')
           .doc(stayId)
-          .update({'linkedGuests.$uid': true});
+          .update({'linkedGuests.$uid': guestId.isEmpty ? true : guestId});
 
       final stay = await _db.collection('stays').doc(stayId).get();
-      final guestName = ((stay.data()?['guest'] as Map?)?['fullName']
-              as String?)
+      final linkedGuest = stay.exists ? stayFromDoc(stay).guestById(guestId) : null;
+      final guestName = (linkedGuest?.fullName ??
+              ((stay.data()?['guest'] as Map?)?['fullName'] as String?))
           ?.split(' ')
           .first;
+
+      // La sesión del huésped dura lo que dura su estadía: expira al
+      // final del día de check-out — no en una fecha arbitraria (RF-H3).
+      final checkOut = (stay.data()?['checkOut'] as Timestamp?)?.toDate();
+      final sessionExpiresAt = checkOut == null
+          ? expiresAt.add(const Duration(days: 7))
+          : DateTime(
+              checkOut.year, checkOut.month, checkOut.day, 23, 59, 59);
 
       return Ok(GuestSession(
         stayId: stayId,
         authToken: uid,
-        expiresAt: expiresAt.add(const Duration(days: 7)),
-        guestName: guestName ?? '',
+        expiresAt: sessionExpiresAt,
+        guestName: room ? '' : guestName ?? '',
+        guestId: guestId,
+        chooseFrom: room && stay.exists ? stayFromDoc(stay).allGuests : const [],
       ));
     } on FirebaseException catch (e) {
       return Err(switch (e.code) {
@@ -187,6 +314,24 @@ class FirestoreLinkTokenDataSource implements LinkTokenRepository {
       });
     } catch (e) {
       return Err(UnexpectedFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Result<void>> claimGuest(String stayId, String guestId) async {
+    try {
+      final uid = _auth.currentUser?.uid;
+      if (uid == null) return const Err(UnauthorizedFailure());
+      await _db
+          .collection('stays')
+          .doc(stayId)
+          .update({'linkedGuests.$uid': guestId});
+      return const Ok(null);
+    } on FirebaseException catch (e) {
+      return Err(switch (e.code) {
+        'unavailable' => const NetworkFailure(),
+        _ => UnexpectedFailure(e.message),
+      });
     }
   }
 

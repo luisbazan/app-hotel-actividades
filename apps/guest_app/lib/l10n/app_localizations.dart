@@ -142,6 +142,24 @@ abstract class AppLocalizations {
   /// **'Apunta al código que te mostró recepción.'**
   String get scanCodeHint;
 
+  /// No description provided for @enterCodeManually.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresar código manualmente'**
+  String get enterCodeManually;
+
+  /// No description provided for @codeFieldHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Pega aquí el código de recepción'**
+  String get codeFieldHint;
+
+  /// No description provided for @confirmButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirmar'**
+  String get confirmButton;
+
   /// No description provided for @requiresConnection.
   ///
   /// In es, this message translates to:
@@ -346,6 +364,18 @@ abstract class AppLocalizations {
   /// **'Checkpoint registrado'**
   String get checkpointScanned;
 
+  /// No description provided for @activityStartRegistered.
+  ///
+  /// In es, this message translates to:
+  /// **'Inicio de actividad registrado — ¡buen trek!'**
+  String get activityStartRegistered;
+
+  /// No description provided for @activityReturnRegistered.
+  ///
+  /// In es, this message translates to:
+  /// **'Regreso registrado — bienvenido de vuelta'**
+  String get activityReturnRegistered;
+
   /// No description provided for @syncedLabel.
   ///
   /// In es, this message translates to:
@@ -483,6 +513,96 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Tu base durante la estadía'**
   String get lodgeInfo;
+
+  /// No description provided for @signOut.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar sesión'**
+  String get signOut;
+
+  /// No description provided for @exitStayTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Salir de tu estadía?'**
+  String get exitStayTitle;
+
+  /// No description provided for @exitStayWarning.
+  ///
+  /// In es, this message translates to:
+  /// **'Si sales ahora no podrás ver tus actividades ni tu itinerario. Tu código de registro es de un solo uso: para volver a entrar tendrás que pedir uno nuevo en recepción.'**
+  String get exitStayWarning;
+
+  /// No description provided for @exitConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Sí, salir'**
+  String get exitConfirm;
+
+  /// No description provided for @cancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get cancel;
+
+  /// No description provided for @stayEndedTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu estadía ha culminado'**
+  String get stayEndedTitle;
+
+  /// No description provided for @stayEndedBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Gracias por visitarnos — esperamos que hayas disfrutado la experiencia. Si necesitas revisar algo, acércate a recepción.'**
+  String get stayEndedBody;
+
+  /// No description provided for @viewTrail.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver recorrido'**
+  String get viewTrail;
+
+  /// No description provided for @trailGpsOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu posición GPS está activa — funciona sin señal'**
+  String get trailGpsOn;
+
+  /// No description provided for @trailGpsSearching.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscando señal GPS…'**
+  String get trailGpsSearching;
+
+  /// No description provided for @trailGpsOff.
+  ///
+  /// In es, this message translates to:
+  /// **'GPS no disponible — el recorrido se ve igual'**
+  String get trailGpsOff;
+
+  /// No description provided for @trailCenterGps.
+  ///
+  /// In es, this message translates to:
+  /// **'Centrar en mi posición'**
+  String get trailCenterGps;
+
+  /// No description provided for @whoAreYouTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Quién eres?'**
+  String get whoAreYouTitle;
+
+  /// No description provided for @whoAreYouBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige tu nombre para ver tu propio plan.'**
+  String get whoAreYouBody;
+
+  /// No description provided for @whoAreYouError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo guardar. Revisa tu conexión e intenta de nuevo.'**
+  String get whoAreYouError;
 }
 
 class _AppLocalizationsDelegate
